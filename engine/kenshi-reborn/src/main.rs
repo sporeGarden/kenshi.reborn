@@ -9,6 +9,7 @@
 
 mod mesh3d;
 mod ogre_plugin;
+mod orc;
 mod render3d;
 
 use std::fs;
