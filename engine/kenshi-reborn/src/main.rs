@@ -8,6 +8,7 @@
 //   --render  Open window and render Kenshi world map (default)
 
 mod mesh3d;
+mod mercator;
 mod ogre_plugin;
 mod orc;
 mod render3d;
@@ -1006,6 +1007,11 @@ fn run_flow() {
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+
+    if args.iter().any(|a| a == "--mercator") {
+        mercator::run_mercator();
+        return;
+    }
 
     if args.iter().any(|a| a == "--scan") {
         run_scan();

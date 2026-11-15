@@ -130,7 +130,7 @@ fn cross3(a: [f32; 3], b: [f32; 3]) -> [f32; 3] { [a[1]*b[2]-a[2]*b[1], a[2]*b[0
 fn dot3(a: [f32; 3], b: [f32; 3]) -> f32 { a[0]*b[0] + a[1]*b[1] + a[2]*b[2] }
 fn normalize3(v: [f32; 3]) -> [f32; 3] { let l = dot3(v,v).sqrt(); if l < 1e-10 { v } else { [v[0]/l, v[1]/l, v[2]/l] } }
 
-struct Gpu3D {
+pub struct Gpu3D {
     surface: wgpu::Surface<'static>,
     device: wgpu::Device,
     queue: wgpu::Queue,
@@ -446,12 +446,12 @@ impl Gpu3D {
 }
 
 pub struct App3D {
-    gpu: Option<Gpu3D>,
-    window: Option<Arc<Window>>,
-    meshes: Vec<(MeshData, [f32; 3], f32)>,
-    title: String,
-    frame_count: u64,
-    start: Instant,
+    pub gpu: Option<Gpu3D>,
+    pub window: Option<Arc<Window>>,
+    pub meshes: Vec<(MeshData, [f32; 3], f32)>,
+    pub title: String,
+    pub frame_count: u64,
+    pub start: Instant,
 }
 
 impl App3D {
