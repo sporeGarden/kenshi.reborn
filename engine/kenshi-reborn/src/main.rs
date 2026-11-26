@@ -6,6 +6,7 @@
 //   --scan    Data scan only (no window)
 //   --flow    PID flow controller — cost/value/rate management
 //   --render  Open window and render Kenshi world map (default)
+//   --mercator  The house network as a 3D map that follows the mesh (see mercator.rs)
 
 mod mesh3d;
 mod mercator;
@@ -1017,7 +1018,7 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
 
     if args.iter().any(|a| a == "--mercator") {
-        mercator::run_mercator();
+        mercator::run_mercator(&args);
         return;
     }
 

@@ -2,172 +2,417 @@
 // Renders the ENTIRE Gaia network as a 3D world map using the KenshiReborn engine.
 // Two houses = two continents. Gates = cities. Connections = roads.
 // The network IS the game world.
+//
+// The world (zones, nodes, links) is data: world/mercator.json, built into the engine and
+// replaceable with --world <file>. Which gates are alive is never written down. The engine
+// asks the mesh — what a gate answers at /api/mesh about itself and the other bodies — and
+// asks again every few seconds while the window is open, so the map follows the house.
+//
+//   --mercator                          open the map; it follows the mesh while it is open
+//   --mercator --snapshot <file.png>    draw it once without a window and write the picture
+//       --angle <degrees>               where the camera stands for the snapshot (default 150)
+//   --world <file>                      another world file
+//   --mesh <host:port>                  the gate to ask (default: this machine's own gate)
+
+use std::collections::{BTreeMap, HashMap};
+use std::io::{Read, Write};
+use std::net::{TcpStream, ToSocketAddrs};
+use std::time::Duration;
+
+use serde::Deserialize;
 
 use crate::mesh3d::MeshData;
-use crate::render3d;
+use crate::render3d::{self, Layout, Placed, SceneUpdate, TINT_FLAT, TINT_LIT};
 
-pub fn build_network_world() -> (Vec<(MeshData, [f32; 3], f32)>, usize) {
-    println!("╔══════════════════════════════════════════════════════════╗");
-    println!("║  GAIA NETWORK MERCATOR — Wave 245                      ║");
-    println!("║  Two Houses · One Organism · /22 Flat Mesh             ║");
-    println!("║  RTX 5090 · Vulkan · Sovereign Cartography            ║");
-    println!("╚══════════════════════════════════════════════════════════╝\n");
+const DEFAULT_WORLD: &str = include_str!("../world/mercator.json");
+/// Where a gate answers on its own machine (the Windows body, the Linux body).
+const LOCAL_GATES: [&str; 2] = ["127.0.0.1:8080", "127.0.0.1:8443"];
+const POLL: Duration = Duration::from_secs(10);
+const SNAPSHOT_SIZE: (u32, u32) = (1600, 900);
+const SNAPSHOT_ANGLE_DEG: f32 = 150.0;
+/// A node's `size` is the old fitted size; this turns it into the radius of its unit shape.
+const NODE_RADIUS: f32 = 0.55;
 
-    let mut world: Vec<(MeshData, [f32; 3], f32)> = Vec::new();
+// === THE WORLD FILE ===
 
-    // === GEOGRAPHY ===
-    // House 1 (4422 Southgate) = North Pole / Brain Side → positive Z
-    // House 2 (641 Samantha)   = South Pole / Extension  → negative Z
-    // 10G fiber spine connects them along Z axis
-    // WAN/Internet = sky dome above
-    // ATT modem = the edge of the world
+#[derive(Deserialize)]
+struct World {
+    #[serde(default)]
+    zones: Vec<Zone>,
+    nodes: Vec<Node>,
+    #[serde(default)]
+    links: Vec<Link>,
+}
 
-    let house1_z = 8.0f32;  // North Pole
-    let house2_z = -8.0f32; // South Pole
-    let spine_y = 0.0f32;   // Ground plane
-    let wan_y = 12.0f32;    // Sky layer
+#[derive(Deserialize)]
+struct Zone {
+    name: String,
+    center: [f32; 3],
+    size: [f32; 2],
+    color: [f32; 3],
+}
 
-    // === GATE NODES ===
-    // Each gate is a procedural shape: sphere for alive, cube for dead, octahedron for special
+#[derive(Deserialize, Clone, Copy, PartialEq, Debug)]
+#[serde(rename_all = "lowercase")]
+enum Kind { Gate, Infra }
 
-    struct GateSpec {
-        name: &'static str,
-        ip_last: u8,
-        x: f32, y: f32, z: f32,
-        size: f32,
-        r: f32, g: f32, b: f32,
-        shape: Shape,
-        alive: bool,
+#[derive(Deserialize, Clone, Copy)]
+#[serde(rename_all = "lowercase")]
+enum Shape { Sphere, Cube, Octahedron, Diamond }
+
+#[derive(Deserialize)]
+struct Node {
+    name: String,
+    kind: Kind,
+    #[serde(default)]
+    zone: Option<String>,
+    shape: Shape,
+    size: f32,
+    pos: [f32; 3],
+    color: [f32; 3],
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum End { Node(String), Point([f32; 3]) }
+
+#[derive(Deserialize)]
+struct Link {
+    name: String,
+    from: End,
+    to: End,
+    color: [f32; 3],
+}
+
+fn read_world(text: &str) -> Result<World, String> {
+    let world: World = serde_json::from_str(text).map_err(|e| e.to_string())?;
+    let mut seen = std::collections::HashSet::new();
+    for n in &world.nodes {
+        if !seen.insert(n.name.as_str()) {
+            return Err(format!("two nodes are named {}", n.name));
+        }
+    }
+    for l in &world.links {
+        for end in [&l.from, &l.to] {
+            if let End::Node(name) = end {
+                if !seen.contains(name.as_str()) {
+                    return Err(format!("link {} ends at {}, which is not a node", l.name, name));
+                }
+            }
+        }
+    }
+    Ok(world)
+}
+
+fn load_world(path: Option<&str>) -> Result<World, String> {
+    match path {
+        None => read_world(DEFAULT_WORLD),
+        Some(p) => {
+            let text = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
+            read_world(&text).map_err(|e| format!("{p}: {e}"))
+        }
+    }
+}
+
+// === THE MESH ===
+
+/// One body of the mesh: what it says of itself, or what the asked gate says of it.
+#[derive(Clone, PartialEq, Debug, Default)]
+struct Body {
+    answers: bool,
+    tip: String,
+    up: Vec<String>,
+    down: Vec<String>,
+}
+
+/// The mesh as one gate tells it. `asked` is the gate that answered; None when none did.
+#[derive(Clone, PartialEq, Debug, Default)]
+struct Mesh {
+    asked: Option<String>,
+    bodies: BTreeMap<String, Body>,
+}
+
+/// How a gate stands in the mesh.
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Standing {
+    /// A body of the mesh, and it answers.
+    Answers,
+    /// A body of the mesh that did not answer.
+    Silent,
+    /// Not a body of the mesh: the mesh says nothing about it.
+    Outside,
+    /// No gate could be asked.
+    Unknown,
+}
+
+impl Mesh {
+    fn standing(&self, name: &str) -> Standing {
+        if self.asked.is_none() {
+            return Standing::Unknown;
+        }
+        match self.bodies.get(name) {
+            Some(b) if b.answers => Standing::Answers,
+            Some(_) => Standing::Silent,
+            None => Standing::Outside,
+        }
+    }
+}
+
+fn names(v: Option<&serde_json::Value>) -> Vec<String> {
+    v.and_then(|x| x.as_array())
+        .map(|a| a.iter().filter_map(|s| s.as_str().map(str::to_string)).collect())
+        .unwrap_or_default()
+}
+
+/// Read a gate's answer at /api/mesh: itself, and the peers it asked.
+fn read_mesh(text: &str) -> Result<BTreeMap<String, Body>, String> {
+    let v: serde_json::Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
+    let me = v.get("self").ok_or("the answer has no self")?;
+    let body = |b: &serde_json::Value, answers: bool| -> Option<(String, Body)> {
+        let name = b.get("name")?.as_str()?.to_string();
+        let pi = b.get("pi_body");
+        Some((name, Body {
+            answers,
+            tip: b.get("tip").and_then(|t| t.as_str()).unwrap_or("").to_string(),
+            up: names(pi.and_then(|p| p.get("up"))),
+            down: names(pi.and_then(|p| p.get("down"))),
+        }))
+    };
+    let mut bodies = BTreeMap::new();
+    let (name, mine) = body(me, true).ok_or("the answering gate has no name")?;
+    bodies.insert(name, mine);
+    for p in v.get("peers").and_then(|p| p.as_array()).map(Vec::as_slice).unwrap_or(&[]) {
+        let answers = p.get("answers").and_then(|a| a.as_bool()).unwrap_or(false);
+        if let Some((name, peer)) = body(p, answers) {
+            bodies.insert(name, peer);
+        }
+    }
+    Ok(bodies)
+}
+
+/// The body of an HTTP answer, when its status is 200.
+fn body_of(answer: &[u8]) -> Result<&str, String> {
+    let split = answer.windows(4).position(|w| w == b"\r\n\r\n").ok_or("no end of headers")?;
+    let head = std::str::from_utf8(&answer[..split]).map_err(|e| e.to_string())?;
+    let status = head.lines().next().unwrap_or("");
+    if status.split_whitespace().nth(1) != Some("200") {
+        return Err(format!("the gate said: {status}"));
+    }
+    std::str::from_utf8(&answer[split + 4..]).map_err(|e| e.to_string())
+}
+
+fn http_get(addr: &str, path: &str) -> Result<String, String> {
+    let sock = addr.to_socket_addrs().map_err(|e| e.to_string())?.next().ok_or("no address")?;
+    let mut stream = TcpStream::connect_timeout(&sock, Duration::from_millis(1500)).map_err(|e| e.to_string())?;
+    // A gate whose own view of its peers is stale asks them before it answers.
+    stream.set_read_timeout(Some(Duration::from_secs(12))).map_err(|e| e.to_string())?;
+    write!(stream, "GET {path} HTTP/1.0\r\nHost: {addr}\r\nAccept: application/json\r\nConnection: close\r\n\r\n")
+        .map_err(|e| e.to_string())?;
+    let mut answer = Vec::new();
+    stream.read_to_end(&mut answer).map_err(|e| e.to_string())?;
+    body_of(&answer).map(str::to_string)
+}
+
+/// Ask a gate about the mesh: the one given, or this machine's own.
+fn ask_mesh(given: Option<&str>) -> Mesh {
+    let gates: Vec<&str> = match given {
+        Some(g) => vec![g],
+        None => LOCAL_GATES.to_vec(),
+    };
+    for addr in gates {
+        if let Ok(bodies) = http_get(addr, "/api/mesh").and_then(|text| read_mesh(&text)) {
+            return Mesh { asked: Some(addr.to_string()), bodies };
+        }
+    }
+    Mesh::default()
+}
+
+// === THE SCENE ===
+
+/// What the map shows, in numbers.
+#[derive(Clone, PartialEq, Debug, Default)]
+struct Summary {
+    gates: usize,
+    answering: usize,
+    silent: usize,
+    outside: usize,
+    /// Do all answering bodies stand on the same commit? None with fewer than two.
+    level: Option<bool>,
+    primals_up: usize,
+    primals_down: usize,
+    /// Bodies the mesh names that the world file does not have.
+    unplaced: Vec<String>,
+}
+
+fn gate_color(own: [f32; 3], standing: Standing) -> [f32; 3] {
+    match standing {
+        Standing::Answers => own,
+        Standing::Silent => [0.55, 0.10, 0.10],
+        Standing::Outside | Standing::Unknown => [0.20 + own[0] * 0.12, 0.20 + own[1] * 0.12, 0.20 + own[2] * 0.12],
+    }
+}
+
+fn tint(c: [f32; 3], k: f32, how: f32) -> [f32; 4] {
+    [c[0] * k, c[1] * k, c[2] * k, how]
+}
+
+fn shape_mesh(name: &str, shape: Shape) -> MeshData {
+    match shape {
+        Shape::Sphere => gen_sphere(name, 12, 8),
+        Shape::Cube => gen_cube(name),
+        Shape::Octahedron => gen_octahedron(name),
+        Shape::Diamond => gen_diamond(name),
+    }
+}
+
+/// Lay the world out as it stands in the mesh: zones, wires, nodes, the mesh's own links
+/// between the bodies that answer, and each answering gate's primals around it.
+fn build(world: &World, mesh: &Mesh) -> (Vec<Placed>, Vec<[f32; 4]>, Summary) {
+    let mut placed: Vec<Placed> = Vec::new();
+    let mut tints: Vec<[f32; 4]> = Vec::new();
+    let mut sum = Summary::default();
+
+    for z in &world.zones {
+        placed.push((gen_plane(&z.name, z.size[0], z.size[1]), z.center, 1.0));
+        tints.push(tint(z.color, 0.55, TINT_FLAT));
     }
 
-    #[derive(Clone, Copy)]
-    enum Shape { Sphere, Cube, Octahedron, Diamond }
+    // Where every gate stands, and where it is.
+    let mut at: HashMap<&str, ([f32; 3], f32, Option<Standing>)> = HashMap::new();
+    for n in &world.nodes {
+        let standing = (n.kind == Kind::Gate).then(|| mesh.standing(&n.name));
+        at.insert(n.name.as_str(), (n.pos, n.size * NODE_RADIUS, standing));
+    }
+    // A body the mesh names that the world file does not have still gets a place: above the middle.
+    let extra: Vec<&String> = mesh.bodies.keys().filter(|name| !at.contains_key(name.as_str())).collect();
+    for (i, name) in extra.iter().enumerate() {
+        let a = i as f32 * 2.4;
+        at.insert(name.as_str(), ([3.0 * a.cos(), 5.0, 3.0 * a.sin()], 1.2 * NODE_RADIUS, Some(mesh.standing(name))));
+        sum.unplaced.push((*name).clone());
+    }
 
-    let gates = vec![
-        // === HOUSE 1 — Brain Side (positive Z) ===
-        GateSpec { name: "northGate",  ip_last: 147, x: 0.0,  y: 1.5, z: house1_z + 2.0,
-            size: 2.0, r: 0.2, g: 0.8, b: 1.0, shape: Shape::Diamond, alive: true },
-        GateSpec { name: "eastGate",   ip_last: 244, x: -4.0, y: 0.5, z: house1_z,
-            size: 1.8, r: 1.0, g: 0.6, b: 0.1, shape: Shape::Octahedron, alive: true },
-        GateSpec { name: "ironGate",   ip_last: 237, x: 4.0,  y: 0.5, z: house1_z - 1.0,
-            size: 1.6, r: 0.7, g: 0.7, b: 0.8, shape: Shape::Cube, alive: true },
-        GateSpec { name: "southGate",  ip_last: 148, x: 2.0,  y: 0.0, z: house1_z - 2.0,
-            size: 1.4, r: 0.0, g: 0.9, b: 0.4, shape: Shape::Sphere, alive: true },
-        GateSpec { name: "sporeGate",  ip_last: 3,   x: -2.0, y: 0.0, z: house1_z - 2.0,
-            size: 1.0, r: 0.5, g: 0.8, b: 0.3, shape: Shape::Sphere, alive: true },
-        GateSpec { name: "deckGate",   ip_last: 203, x: -5.0, y: -0.5, z: house1_z - 1.5,
-            size: 0.8, r: 0.3, g: 0.3, b: 0.6, shape: Shape::Cube, alive: true },
-
-        // === HOUSE 2 — South Pole (negative Z) ===
-        GateSpec { name: "swiftGate",  ip_last: 100, x: 0.0,  y: 1.0, z: house2_z + 2.0,
-            size: 1.5, r: 0.9, g: 0.9, b: 0.2, shape: Shape::Diamond, alive: true },
-        GateSpec { name: "frameGate",  ip_last: 181, x: -3.0, y: 0.0, z: house2_z,
-            size: 1.0, r: 0.8, g: 0.2, b: 0.8, shape: Shape::Octahedron, alive: true },
-        GateSpec { name: "graftGate",  ip_last: 107, x: 3.0,  y: 0.0, z: house2_z,
-            size: 1.2, r: 0.6, g: 0.6, b: 0.6, shape: Shape::Sphere, alive: false },
-        GateSpec { name: "grapheneGate", ip_last: 159, x: 1.5, y: 2.0, z: 0.0,
-            size: 0.8, r: 0.0, g: 1.0, b: 0.5, shape: Shape::Diamond, alive: true },
-
-        // === INFRASTRUCTURE ===
-        GateSpec { name: "Router",     ip_last: 1,   x: 0.0,  y: 3.0, z: house1_z + 4.0,
-            size: 1.0, r: 0.4, g: 0.4, b: 0.4, shape: Shape::Cube, alive: true },
-        GateSpec { name: "MikroTik",   ip_last: 2,   x: -1.5, y: 2.5, z: house1_z + 3.0,
-            size: 0.6, r: 0.3, g: 0.3, b: 0.3, shape: Shape::Cube, alive: true },
-        GateSpec { name: "JetStream",  ip_last: 111, x: 0.0,  y: 2.0, z: 0.0,
-            size: 0.8, r: 0.2, g: 0.5, b: 0.7, shape: Shape::Cube, alive: true },
-        GateSpec { name: "ATT_Modem",  ip_last: 254, x: 0.0,  y: wan_y, z: house1_z + 6.0,
-            size: 1.2, r: 0.1, g: 0.3, b: 0.6, shape: Shape::Cube, alive: true },
-    ];
-
-    println!("◆ GENERATING {} GATE NODES\n", gates.len());
-
-    for gate in &gates {
-        let mesh = match gate.shape {
-            Shape::Sphere => gen_sphere(gate.name, 12, 8),
-            Shape::Cube => gen_cube(gate.name),
-            Shape::Octahedron => gen_octahedron(gate.name),
-            Shape::Diamond => gen_diamond(gate.name),
+    for l in &world.links {
+        let mut touched: Vec<Standing> = Vec::new();
+        let mut point = |end: &End| -> [f32; 3] {
+            match end {
+                End::Point(p) => *p,
+                End::Node(name) => {
+                    let (pos, _, standing) = at[name.as_str()];
+                    touched.extend(standing);
+                    pos
+                }
+            }
         };
-
-        let alpha = if gate.alive { 1.0 } else { 0.4 };
-        let status = if gate.alive { "ALIVE" } else { "DOWN" };
-        println!("  {} .{:<3} ({:.0},{:.0},{:.0}) {} [{:.1},{:.1},{:.1}]",
-            gate.name, gate.ip_last, gate.x, gate.y, gate.z, status, gate.r, gate.g, gate.b);
-
-        // Tint the mesh normals to encode color (reuses the gate node shader trick)
-        let mut colored = mesh;
-        for n in colored.normals.iter_mut() {
-            *n = [99.0, gate.r * 10.0 * alpha, gate.g * 10.0 * alpha];
+        let (from, to) = (point(&l.from), point(&l.to));
+        if from == to {
+            continue;
         }
-
-        world.push((colored, [gate.x, gate.y, gate.z], gate.size));
+        // A wire is lit by a gate that answers, dim at a gate that does not, plain between machines.
+        let k = if touched.contains(&Standing::Answers) { 1.0 } else if touched.is_empty() { 0.6 } else { 0.25 };
+        placed.push((gen_wire(from, to, 0.05), [0.0; 3], 1.0));
+        tints.push(tint(l.color, k, TINT_FLAT));
     }
 
-    // === CONNECTION LINES (as thin box meshes) ===
-    println!("\n◆ GENERATING CONNECTIONS\n");
-
-    let connections: Vec<(&str, [f32;3], [f32;3], [f32;3])> = vec![
-        // 10G fiber spine — the backbone
-        ("10G_Fiber", [0.0, 2.0, house1_z + 3.0], [0.0, 2.0, house2_z + 2.0], [0.0, 0.8, 1.0]),
-        // Router → ATT Modem (WAN uplink)
-        ("WAN_Uplink", [0.0, 3.0, house1_z + 4.0], [0.0, wan_y, house1_z + 6.0], [0.1, 0.3, 0.6]),
-        // Router → MikroTik
-        ("LAN1_Backbone", [0.0, 3.0, house1_z + 4.0], [-1.5, 2.5, house1_z + 3.0], [0.4, 0.4, 0.4]),
-        // MikroTik → eastGate
-        ("east_wire", [-1.5, 2.5, house1_z + 3.0], [-4.0, 0.5, house1_z], [1.0, 0.6, 0.1]),
-        // MikroTik → northGate
-        ("north_wire", [-1.5, 2.5, house1_z + 3.0], [0.0, 1.5, house1_z + 2.0], [0.2, 0.8, 1.0]),
-        // MikroTik → ironGate
-        ("iron_wire", [-1.5, 2.5, house1_z + 3.0], [4.0, 0.5, house1_z - 1.0], [0.7, 0.7, 0.8]),
-        // MikroTik → southGate
-        ("south_wire", [-1.5, 2.5, house1_z + 3.0], [2.0, 0.0, house1_z - 2.0], [0.0, 0.9, 0.4]),
-        // Router → JetStream (fiber path)
-        ("fiber_to_jet", [0.0, 3.0, house1_z + 4.0], [0.0, 2.0, 0.0], [0.0, 0.5, 0.7]),
-        // JetStream → swiftGate
-        ("swift_wifi", [0.0, 2.0, 0.0], [0.0, 1.0, house2_z + 2.0], [0.9, 0.9, 0.2]),
-        // JetStream → frameGate (WiFi)
-        ("frame_wifi", [0.0, 2.0, 0.0], [-3.0, 0.0, house2_z], [0.8, 0.2, 0.8]),
-        // Pixel roaming (dashed conceptually)
-        ("pixel_roam", [1.5, 2.0, 0.0], [0.0, 1.0, house2_z + 2.0], [0.0, 1.0, 0.5]),
-    ];
-
-    for (name, from, to, color) in &connections {
-        let wire = gen_wire(*from, *to, 0.05);
-        let mut colored = wire;
-        for n in colored.normals.iter_mut() {
-            *n = [99.0, color[0] * 10.0, color[1] * 10.0];
-        }
-        println!("  {} → {}", name, name);
-        world.push((colored, [0.0, 0.0, 0.0], 1.0));
+    for n in &world.nodes {
+        let color = match at[n.name.as_str()].2 {
+            Some(standing) => gate_color(n.color, standing),
+            None => n.color,
+        };
+        placed.push((shape_mesh(&n.name, n.shape), n.pos, n.size * NODE_RADIUS));
+        tints.push(tint(color, 1.0, TINT_LIT));
+    }
+    for name in &extra {
+        let (pos, radius, standing) = at[name.as_str()];
+        placed.push((gen_diamond(name), pos, radius));
+        tints.push(tint(gate_color([0.9, 0.9, 0.9], standing.unwrap_or(Standing::Unknown)), 1.0, TINT_LIT));
     }
 
-    // === ZONE PLANES (house footprints) ===
-    println!("\n◆ GENERATING ZONE PLANES\n");
+    for (_, _, standing) in at.values() {
+        match standing {
+            Some(Standing::Answers) => { sum.gates += 1; sum.answering += 1; }
+            Some(Standing::Silent) => { sum.gates += 1; sum.silent += 1; }
+            Some(Standing::Outside) | Some(Standing::Unknown) => { sum.gates += 1; sum.outside += 1; }
+            None => {}
+        }
+    }
 
-    // House 1 ground plane
-    let h1_ground = gen_plane("House1_4422_Southgate", 14.0, 10.0);
-    let mut h1_colored = h1_ground;
-    for n in h1_colored.normals.iter_mut() { *n = [99.0, 2.0, 3.0]; }
-    world.push((h1_colored, [0.0, -0.5, house1_z], 1.0));
-    println!("  House 1: 4422 Southgate Ave (Brain Side)");
+    // The mesh itself: an arch between every two bodies that answer, over the wires, green when
+    // they are level and amber when they stand on different commits.
+    let answering: Vec<(&String, &Body)> = mesh.bodies.iter().filter(|(_, b)| b.answers).collect();
+    if answering.len() > 1 {
+        sum.level = Some(answering.iter().all(|(_, b)| !b.tip.is_empty() && b.tip == answering[0].1.tip));
+    }
+    for (i, (a_name, a)) in answering.iter().enumerate() {
+        for (b_name, b) in &answering[i + 1..] {
+            let (a_pos, a_r, _) = at[a_name.as_str()];
+            let (b_pos, b_r, _) = at[b_name.as_str()];
+            let level = !a.tip.is_empty() && a.tip == b.tip;
+            let color = if level { [0.2, 1.0, 0.5] } else { [1.0, 0.7, 0.1] };
+            let (a_top, b_top) = ([a_pos[0], a_pos[1] + a_r + 0.3, a_pos[2]], [b_pos[0], b_pos[1] + b_r + 0.3, b_pos[2]]);
+            let crown = [(a_top[0] + b_top[0]) / 2.0, a_top[1].max(b_top[1]) + 2.0, (a_top[2] + b_top[2]) / 2.0];
+            for (from, to) in [(a_top, crown), (crown, b_top)] {
+                placed.push((gen_wire(from, to, 0.09), [0.0; 3], 1.0));
+                tints.push(tint(color, 1.0, TINT_FLAT));
+            }
+        }
+    }
 
-    // House 2 ground plane
-    let h2_ground = gen_plane("House2_641_Samantha", 10.0, 8.0);
-    let mut h2_colored = h2_ground;
-    for n in h2_colored.normals.iter_mut() { *n = [99.0, 1.0, 2.0]; }
-    world.push((h2_colored, [0.0, -0.5, house2_z], 1.0));
-    println!("  House 2: 641 Samantha Ave (South Pole)");
+    // The primals each answering gate says it runs: a ring of small bodies around it.
+    for (name, body) in &answering {
+        let (pos, radius, _) = at[name.as_str()];
+        let count = body.up.len() + body.down.len();
+        sum.primals_up += body.up.len();
+        sum.primals_down += body.down.len();
+        for (i, primal) in body.up.iter().chain(body.down.iter()).enumerate() {
+            let a = i as f32 / count as f32 * std::f32::consts::TAU;
+            let ring = radius + 0.55;
+            let color = if i < body.up.len() { [0.35, 1.0, 0.7] } else { [1.0, 0.25, 0.2] };
+            placed.push((gen_sphere(primal, 8, 6), [pos[0] + ring * a.cos(), pos[1], pos[2] + ring * a.sin()], 0.16));
+            tints.push(tint(color, 1.0, TINT_LIT));
+        }
+    }
 
-    // WAN sky plane
-    let wan_plane = gen_plane("WAN_Internet", 8.0, 4.0);
-    let mut wan_colored = wan_plane;
-    for n in wan_colored.normals.iter_mut() { *n = [99.0, 1.0, 3.0]; }
-    world.push((wan_colored, [0.0, wan_y + 1.0, house1_z + 6.0], 1.0));
-    println!("  WAN: 162.226.225.148/23");
+    (placed, tints, sum)
+}
 
-    let count = world.len();
-    println!("\n◆ TOTAL: {} objects in Mercator world", count);
-    (world, count)
+fn title(mesh: &Mesh, sum: &Summary) -> String {
+    let Some(asked) = &mesh.asked else {
+        return format!("GAIA MERCATOR — no gate answered about the mesh · {} gates drawn unlit", sum.gates);
+    };
+    let level = match sum.level {
+        Some(true) => " · level",
+        Some(false) => " · not level",
+        None => "",
+    };
+    let down = if sum.primals_down > 0 { format!(", {} down", sum.primals_down) } else { String::new() };
+    format!("GAIA MERCATOR — {} of {} gates answer in the mesh{} · {} primals up{} · asked {}",
+        sum.answering, sum.gates, level, sum.primals_up, down, asked)
+}
+
+fn report(world: &World, mesh: &Mesh, sum: &Summary, given: Option<&str>) {
+    match &mesh.asked {
+        Some(asked) => println!("◆ THE MESH, as {} tells it\n", asked),
+        None => println!("◆ THE MESH: no gate answered ({}). Every gate is drawn unlit.\n",
+            given.map(str::to_string).unwrap_or_else(|| LOCAL_GATES.join(", "))),
+    }
+    for n in &world.nodes {
+        let state = match (n.kind, mesh.standing(&n.name), mesh.bodies.get(&n.name)) {
+            (Kind::Infra, _, _) => "machine".to_string(),
+            (_, Standing::Answers, Some(b)) => {
+                let primals = if b.up.is_empty() && b.down.is_empty() { String::new() }
+                    else { format!(" · {} primals up, {} down", b.up.len(), b.down.len()) };
+                format!("ANSWERS · tip {}{}", b.tip, primals)
+            }
+            (_, Standing::Silent, _) => "SILENT (a body of the mesh that did not answer)".to_string(),
+            (_, Standing::Outside, _) => "not a body of the mesh".to_string(),
+            _ => "unknown".to_string(),
+        };
+        println!("  {:<13} {:<8} {}", n.name, n.zone.as_deref().unwrap_or("roaming"), state);
+    }
+    for name in &sum.unplaced {
+        println!("  {:<13} {:<8} named by the mesh, not in the world file: placed above the middle", name, "-");
+    }
+    println!("\n  {}\n", title(mesh, sum));
 }
 
 // === PROCEDURAL GEOMETRY GENERATORS ===
@@ -321,19 +566,170 @@ fn cross(a: [f32;3], b: [f32;3]) -> [f32;3] {
     [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
 }
 
-pub fn run_mercator() {
-    let (world, count) = build_network_world();
-    println!("\n◆ LAUNCHING MERCATOR RENDERER\n");
+fn arg_value<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
+    args.iter().position(|a| a == flag).and_then(|i| args.get(i + 1)).map(String::as_str)
+}
+
+pub fn run_mercator(args: &[String]) {
+    println!("╔══════════════════════════════════════════════════════════╗");
+    println!("║  GAIA NETWORK MERCATOR — Wave 245                      ║");
+    println!("║  Two Houses · One Organism · /22 Flat Mesh             ║");
+    println!("║  Vulkan · Sovereign Cartography · the map asks the mesh ║");
+    println!("╚══════════════════════════════════════════════════════════╝\n");
+
+    let world = match load_world(arg_value(args, "--world")) {
+        Ok(w) => w,
+        Err(e) => {
+            eprintln!("the world file could not be read: {e}");
+            std::process::exit(1);
+        }
+    };
+    let given = arg_value(args, "--mesh").map(str::to_string);
+    let mesh = ask_mesh(given.as_deref());
+    let (meshes, tints, sum) = build(&world, &mesh);
+    report(&world, &mesh, &sum, given.as_deref());
+
+    if let Some(path) = arg_value(args, "--snapshot") {
+        let angle = arg_value(args, "--angle").and_then(|a| a.parse::<f32>().ok()).unwrap_or(SNAPSHOT_ANGLE_DEG);
+        let (w, h) = SNAPSHOT_SIZE;
+        match render3d::snapshot(&meshes, &tints, Layout::World, w, h, angle.to_radians(), path) {
+            Ok(gpu) => println!("◆ SNAPSHOT {} — {}x{}, {} objects, drawn by {}", path, w, h, meshes.len(), gpu),
+            Err(e) => {
+                eprintln!("the snapshot could not be made: {e}");
+                std::process::exit(1);
+            }
+        }
+        return;
+    }
+
+    println!("◆ LAUNCHING MERCATOR RENDERER — {} objects, asking the mesh every {} s\n", meshes.len(), POLL.as_secs());
+
+    // The map follows the mesh: ask again, and send the window a new scene when the answer changed.
+    let (tx, rx) = std::sync::mpsc::channel();
+    let first_title = title(&mesh, &sum);
+    std::thread::spawn(move || {
+        let mut last = mesh;
+        loop {
+            std::thread::sleep(POLL);
+            let now = ask_mesh(given.as_deref());
+            if now == last {
+                continue;
+            }
+            let (meshes, tints, sum) = build(&world, &now);
+            println!("◆ THE MESH CHANGED");
+            report(&world, &now, &sum, given.as_deref());
+            if tx.send(SceneUpdate { meshes, tints, title: title(&now, &sum) }).is_err() {
+                break;
+            }
+            last = now;
+        }
+    });
 
     let event_loop = winit::event_loop::EventLoop::new().expect("event loop");
-    let title = format!("GAIA MERCATOR — Wave 245 — {} nodes · RTX 5090 · Vulkan", count);
     let mut app = render3d::App3D {
         gpu: None,
         window: None,
-        meshes: world,
-        title,
+        meshes,
+        title: first_title,
         frame_count: 0,
         start: std::time::Instant::now(),
+        tints,
+        layout: Layout::World,
+        updates: Some(rx),
     };
     event_loop.run_app(&mut app).expect("run");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const ANSWER: &str = r#"{
+      "self": {"name": "northGate", "tip": "aaa111", "pi_body": {"up": ["beardog", "songbird"], "down": ["squirrel"]}},
+      "peers": [
+        {"name": "eastGate", "tip": "bbb222", "pi_body": null, "answers": true},
+        {"name": "ironGate", "answers": false}
+      ],
+      "level": false
+    }"#;
+
+    fn mesh() -> Mesh {
+        Mesh { asked: Some("test".into()), bodies: read_mesh(ANSWER).unwrap() }
+    }
+
+    #[test]
+    fn the_built_in_world_reads_and_its_links_end_at_nodes() {
+        let world = read_world(DEFAULT_WORLD).unwrap();
+        assert_eq!(world.nodes.iter().filter(|n| n.kind == Kind::Gate).count(), 10);
+        assert_eq!(world.links.len(), 11);
+        assert_eq!(world.zones.len(), 3);
+    }
+
+    #[test]
+    fn a_link_to_a_node_that_is_not_there_is_refused() {
+        let text = r#"{"nodes": [{"name": "a", "kind": "gate", "shape": "cube", "size": 1, "pos": [0,0,0], "color": [1,1,1]}],
+                       "links": [{"name": "w", "from": "a", "to": "b", "color": [1,1,1]}]}"#;
+        assert!(read_world(text).err().unwrap().contains("which is not a node"));
+    }
+
+    #[test]
+    fn a_gate_stands_in_the_mesh_as_the_mesh_says() {
+        let m = mesh();
+        assert_eq!(m.standing("northGate"), Standing::Answers);
+        assert_eq!(m.standing("eastGate"), Standing::Answers);
+        assert_eq!(m.standing("ironGate"), Standing::Silent);
+        assert_eq!(m.standing("southGate"), Standing::Outside);
+        assert_eq!(Mesh::default().standing("northGate"), Standing::Unknown);
+        assert_eq!(m.bodies["northGate"].up, ["beardog", "songbird"]);
+        assert_eq!(m.bodies["northGate"].down, ["squirrel"]);
+    }
+
+    #[test]
+    fn the_scene_counts_what_the_mesh_says() {
+        let world = read_world(DEFAULT_WORLD).unwrap();
+        let (placed, tints, sum) = build(&world, &mesh());
+        assert_eq!(placed.len(), tints.len());
+        assert_eq!((sum.gates, sum.answering, sum.silent, sum.outside), (10, 2, 1, 7));
+        assert_eq!(sum.level, Some(false));
+        assert_eq!((sum.primals_up, sum.primals_down), (2, 1));
+        // 3 zones + 11 wires + 14 nodes + the two halves of 1 mesh arch + 3 primals
+        assert_eq!(placed.len(), 33);
+        assert!(sum.unplaced.is_empty());
+    }
+
+    #[test]
+    fn with_no_gate_to_ask_every_gate_is_unlit_and_nothing_is_claimed() {
+        let world = read_world(DEFAULT_WORLD).unwrap();
+        let (placed, _, sum) = build(&world, &Mesh::default());
+        assert_eq!((sum.answering, sum.silent, sum.outside), (0, 0, 10));
+        assert_eq!(sum.level, None);
+        assert_eq!(placed.len(), 28);
+        assert!(title(&Mesh::default(), &sum).contains("no gate answered"));
+    }
+
+    #[test]
+    fn two_bodies_on_one_commit_are_level() {
+        let answer = ANSWER.replace("bbb222", "aaa111");
+        let m = Mesh { asked: Some("test".into()), bodies: read_mesh(&answer).unwrap() };
+        let (_, _, sum) = build(&read_world(DEFAULT_WORLD).unwrap(), &m);
+        assert_eq!(sum.level, Some(true));
+        assert!(title(&m, &sum).contains("2 of 10 gates answer in the mesh · level"));
+    }
+
+    #[test]
+    fn a_body_the_world_file_lacks_is_still_drawn() {
+        let answer = ANSWER.replace("ironGate", "moonGate");
+        let m = Mesh { asked: Some("test".into()), bodies: read_mesh(&answer).unwrap() };
+        let (placed, _, sum) = build(&read_world(DEFAULT_WORLD).unwrap(), &m);
+        assert_eq!(sum.unplaced, ["moonGate"]);
+        assert_eq!(sum.gates, 11);
+        assert_eq!(placed.len(), 34);
+    }
+
+    #[test]
+    fn only_a_200_answer_is_read() {
+        assert_eq!(body_of(b"HTTP/1.0 200 OK\r\nContent-Type: application/json\r\n\r\n{\"a\":1}").unwrap(), "{\"a\":1}");
+        assert!(body_of(b"HTTP/1.0 404 Not Found\r\n\r\nno").is_err());
+        assert!(body_of(b"garbage").is_err());
+    }
 }
