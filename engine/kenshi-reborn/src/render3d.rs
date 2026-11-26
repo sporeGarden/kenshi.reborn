@@ -173,6 +173,20 @@ fn orbit_of(layout: Layout) -> f32 {
     }
 }
 
+/// The camera's matrix `t` seconds into its round about a scene.
+fn camera(center: [f32; 3], radius: f32, orbit: f32, aspect: f32, t: f32) -> [[f32; 4]; 4] {
+    let dist = radius * orbit;
+    let angle = t * ORBIT_SPEED;
+    let eye = [
+        center[0] + dist * angle.cos(),
+        center[1] + radius * 0.5,
+        center[2] + dist * angle.sin(),
+    ];
+    let look = mat4_look_at(eye, center, [0.0, 1.0, 0.0]);
+    let proj = mat4_perspective(std::f32::consts::FRAC_PI_4, aspect, 0.1, dist * 10.0);
+    mat4_mul(proj, look)
+}
+
 /// Merge the meshes into one vertex list and one index list. `tints` has one color per mesh
 /// (alpha 0, or no entry: the mesh keeps the engine's own palette). Returns the scene's
 /// center and radius with them.
@@ -402,20 +416,8 @@ impl Renderer {
 
     /// Draw the scene as the orbiting camera sees it `t` seconds into its round.
     fn draw(&self, view: &wgpu::TextureView, depth_view: &wgpu::TextureView, aspect: f32, t: f32) {
-        let dist = self.mesh_radius * self.orbit;
-
-        // Auto-orbit camera
-        let angle = t * ORBIT_SPEED;
-        let eye = [
-            self.mesh_center[0] + dist * angle.cos(),
-            self.mesh_center[1] + self.mesh_radius * 0.5,
-            self.mesh_center[2] + dist * angle.sin(),
-        ];
-
         let model = mat4_identity();
-        let look = mat4_look_at(eye, self.mesh_center, [0.0, 1.0, 0.0]);
-        let proj = mat4_perspective(std::f32::consts::FRAC_PI_4, aspect, 0.1, dist * 10.0);
-        let mvp = mat4_mul(proj, mat4_mul(look, model));
+        let mvp = mat4_mul(camera(self.mesh_center, self.mesh_radius, self.orbit, aspect, t), model);
 
         let uniforms = Uniforms {
             mvp,
@@ -545,6 +547,20 @@ impl Gpu3D {
         output.present();
         Ok(())
     }
+}
+
+/// Where points of a scene land in a snapshot of it: fractions of the picture's width and
+/// height from its top left corner, or None for a point behind the camera. The scene, layout,
+/// size and angle are the ones given to `snapshot`.
+pub fn project(meshes: &[Placed], tints: &[[f32; 4]], layout: Layout,
+               width: u32, height: u32, angle: f32, points: &[[f32; 3]]) -> Vec<Option<[f32; 2]>> {
+    let (_, _, center, radius) = build_scene(meshes, tints, layout);
+    let m = camera(center, radius, orbit_of(layout), width as f32 / height.max(1) as f32, angle / ORBIT_SPEED);
+    points.iter().map(|p| {
+        let clip = |row: usize| m[0][row] * p[0] + m[1][row] * p[1] + m[2][row] * p[2] + m[3][row];
+        let w = clip(3);
+        (w > 1e-6).then(|| [(clip(0) / w + 1.0) / 2.0, (1.0 - clip(1) / w) / 2.0])
+    }).collect()
 }
 
 /// Draw a scene once, without a window, and write it as a PNG. `angle` is where the camera
@@ -857,3 +873,32 @@ pub fn run_bestiary(mesh_dir: &str) {
 
 use crate::mesh3d::load_mesh;
 use wgpu::util::DeviceExt;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn body(at: [f32; 3]) -> Placed {
+        (MeshData { name: "body".into(), positions: vec![[-1.0, -1.0, -1.0], [1.0, 1.0, 1.0]], normals: vec![], indices: vec![] }, at, 1.0)
+    }
+
+    #[test]
+    fn the_middle_of_a_world_lands_in_the_middle_of_its_picture() {
+        // Two bodies spanning -5..7, -1..3, -1..1: the middle is [1, 1, 0].
+        let scene = [body([-4.0, 0.0, 0.0]), body([6.0, 2.0, 0.0])];
+        let at = project(&scene, &[], Layout::World, 1600, 900, 2.0, &[[1.0, 1.0, 0.0], [1.0, 3.0, 0.0]]);
+        let middle = at[0].unwrap();
+        assert!((middle[0] - 0.5).abs() < 1e-4 && (middle[1] - 0.5).abs() < 1e-4, "{middle:?}");
+        // A point straight above the middle is straight above it in the picture.
+        let above = at[1].unwrap();
+        assert!((above[0] - 0.5).abs() < 1e-4 && above[1] < 0.5, "{above:?}");
+    }
+
+    #[test]
+    fn a_point_behind_the_camera_has_no_place_in_the_picture() {
+        let scene = [body([-4.0, 0.0, 0.0]), body([6.0, 2.0, 0.0])];
+        // At angle 0 the camera stands out along +X and looks back at the middle.
+        let at = project(&scene, &[], Layout::World, 1600, 900, 0.0, &[[500.0, 1.0, 0.0]]);
+        assert!(at[0].is_none());
+    }
+}

@@ -9,7 +9,8 @@
 // asks again every few seconds while the window is open, so the map follows the house.
 //
 //   --mercator                          open the map; it follows the mesh while it is open
-//   --mercator --snapshot <file.png>    draw it once without a window and write the picture
+//   --mercator --snapshot <file.png>    draw it once without a window and write the picture,
+//                                       and beside it <file.json>: where each name lands in it
 //       --angle <degrees>               where the camera stands for the snapshot (default 150)
 //   --world <file>                      another world file
 //   --mesh <host:port>                  the gate to ask (default: this machine's own gate)
@@ -256,6 +257,15 @@ fn tint(c: [f32; 3], k: f32, how: f32) -> [f32; 4] {
     [c[0] * k, c[1] * k, c[2] * k, how]
 }
 
+/// A body the mesh names that the world file does not have is drawn this big,
+const UNPLACED_SIZE: f32 = 1.2;
+
+/// and stands here: the i-th of them, above the middle.
+fn unplaced_pos(i: usize) -> [f32; 3] {
+    let a = i as f32 * 2.4;
+    [3.0 * a.cos(), 5.0, 3.0 * a.sin()]
+}
+
 fn shape_mesh(name: &str, shape: Shape) -> MeshData {
     match shape {
         Shape::Sphere => gen_sphere(name, 12, 8),
@@ -286,8 +296,7 @@ fn build(world: &World, mesh: &Mesh) -> (Vec<Placed>, Vec<[f32; 4]>, Summary) {
     // A body the mesh names that the world file does not have still gets a place: above the middle.
     let extra: Vec<&String> = mesh.bodies.keys().filter(|name| !at.contains_key(name.as_str())).collect();
     for (i, name) in extra.iter().enumerate() {
-        let a = i as f32 * 2.4;
-        at.insert(name.as_str(), ([3.0 * a.cos(), 5.0, 3.0 * a.sin()], 1.2 * NODE_RADIUS, Some(mesh.standing(name))));
+        at.insert(name.as_str(), (unplaced_pos(i), UNPLACED_SIZE * NODE_RADIUS, Some(mesh.standing(name))));
         sum.unplaced.push((*name).clone());
     }
 
@@ -375,6 +384,84 @@ fn build(world: &World, mesh: &Mesh) -> (Vec<Placed>, Vec<[f32; 4]>, Summary) {
     (placed, tints, sum)
 }
 
+// === THE NAMES ===
+
+/// A name to write on a snapshot: what it is, how it stands, and the point just above it.
+struct Label {
+    name: String,
+    kind: &'static str,
+    zone: Option<String>,
+    standing: &'static str,
+    tip: String,
+    up: Vec<String>,
+    down: Vec<String>,
+    pos: [f32; 3],
+}
+
+fn labels(world: &World, mesh: &Mesh) -> Vec<Label> {
+    let of = |name: &str, kind: Kind, zone: Option<String>, pos: [f32; 3], radius: f32| {
+        let body = mesh.bodies.get(name);
+        let standing = match (kind, mesh.standing(name)) {
+            (Kind::Infra, _) => "machine",
+            (_, Standing::Answers) => "answers",
+            (_, Standing::Silent) => "silent",
+            (_, Standing::Outside) => "outside",
+            (_, Standing::Unknown) => "unknown",
+        };
+        Label {
+            name: name.to_string(),
+            kind: if kind == Kind::Gate { "gate" } else { "infra" },
+            zone,
+            standing,
+            tip: body.map(|b| b.tip.clone()).unwrap_or_default(),
+            up: body.map(|b| b.up.clone()).unwrap_or_default(),
+            down: body.map(|b| b.down.clone()).unwrap_or_default(),
+            pos: [pos[0], pos[1] + radius, pos[2]],
+        }
+    };
+    let mut out: Vec<Label> = world.nodes.iter()
+        .map(|n| of(&n.name, n.kind, n.zone.clone(), n.pos, n.size * NODE_RADIUS))
+        .collect();
+    let extra = mesh.bodies.keys().filter(|name| !world.nodes.iter().any(|n| &n.name == *name));
+    out.extend(extra.enumerate().map(|(i, name)| of(name, Kind::Gate, None, unplaced_pos(i), UNPLACED_SIZE * NODE_RADIUS)));
+    out
+}
+
+/// What a page needs to write names on a snapshot: the state of the mesh the picture was drawn
+/// from, and where each name lands in it.
+fn names_file(world: &World, mesh: &Mesh, sum: &Summary, placed: &[Placed], tints: &[[f32; 4]],
+              size: (u32, u32), angle_deg: f32) -> serde_json::Value {
+    let names = labels(world, mesh);
+    let mut points: Vec<[f32; 3]> = names.iter().map(|l| l.pos).collect();
+    points.extend(world.zones.iter().map(|z| z.center));
+    let at = render3d::project(placed, tints, Layout::World, size.0, size.1, angle_deg.to_radians(), &points);
+    let spot = |i: usize| at[i].map(|p| {
+        let r = |v: f32| (v as f64 * 10000.0).round() / 10000.0;
+        [r(p[0]), r(p[1])]
+    });
+    let nodes: Vec<serde_json::Value> = names.iter().enumerate().map(|(i, l)| serde_json::json!({
+        "name": l.name, "kind": l.kind, "zone": l.zone, "standing": l.standing,
+        "tip": l.tip, "primals_up": l.up, "primals_down": l.down, "at": spot(i),
+    })).collect();
+    let zones: Vec<serde_json::Value> = world.zones.iter().enumerate().map(|(i, z)| serde_json::json!({
+        "name": z.name, "at": spot(names.len() + i),
+    })).collect();
+    let taken = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
+    serde_json::json!({
+        "what": "The names for the MERCATOR snapshot beside this file, and the state of the mesh it was drawn from. `at` is where a name lands in the picture: fractions of its width and height from the top left corner.",
+        "taken_unix": taken,
+        "size": [size.0, size.1],
+        "angle": angle_deg,
+        "mesh": {
+            "answered": mesh.asked.is_some(), "level": sum.level,
+            "gates": sum.gates, "answering": sum.answering, "silent": sum.silent, "outside": sum.outside,
+            "primals_up": sum.primals_up, "primals_down": sum.primals_down,
+        },
+        "nodes": nodes,
+        "zones": zones,
+    })
+}
+
 fn title(mesh: &Mesh, sum: &Summary) -> String {
     let Some(asked) = &mesh.asked else {
         return format!("GAIA MERCATOR — no gate answered about the mesh · {} gates drawn unlit", sum.gates);
@@ -384,9 +471,10 @@ fn title(mesh: &Mesh, sum: &Summary) -> String {
         Some(false) => " · not level",
         None => "",
     };
+    let silent = if sum.silent > 0 { format!(", {} silent", sum.silent) } else { String::new() };
     let down = if sum.primals_down > 0 { format!(", {} down", sum.primals_down) } else { String::new() };
-    format!("GAIA MERCATOR — {} of {} gates answer in the mesh{} · {} primals up{} · asked {}",
-        sum.answering, sum.gates, level, sum.primals_up, down, asked)
+    format!("GAIA MERCATOR — {} of {} gates answer in the mesh{}{} · {} primals up{} · asked {}",
+        sum.answering, sum.gates, silent, level, sum.primals_up, down, asked)
 }
 
 fn report(world: &World, mesh: &Mesh, sum: &Summary, given: Option<&str>) {
@@ -593,7 +681,16 @@ pub fn run_mercator(args: &[String]) {
         let angle = arg_value(args, "--angle").and_then(|a| a.parse::<f32>().ok()).unwrap_or(SNAPSHOT_ANGLE_DEG);
         let (w, h) = SNAPSHOT_SIZE;
         match render3d::snapshot(&meshes, &tints, Layout::World, w, h, angle.to_radians(), path) {
-            Ok(gpu) => println!("◆ SNAPSHOT {} — {}x{}, {} objects, drawn by {}", path, w, h, meshes.len(), gpu),
+            Ok(gpu) => {
+                println!("◆ SNAPSHOT {} — {}x{}, {} objects, drawn by {}", path, w, h, meshes.len(), gpu);
+                let beside = std::path::Path::new(path).with_extension("json");
+                let names = names_file(&world, &mesh, &sum, &meshes, &tints, (w, h), angle);
+                let text = serde_json::to_string_pretty(&names).unwrap_or_default() + "\n";
+                match std::fs::write(&beside, text) {
+                    Ok(()) => println!("◆ NAMES    {} — where each name lands in the picture", beside.display()),
+                    Err(e) => eprintln!("the names file could not be written: {e}"),
+                }
+            }
             Err(e) => {
                 eprintln!("the snapshot could not be made: {e}");
                 std::process::exit(1);
@@ -658,6 +755,29 @@ mod tests {
     }
 
     #[test]
+    fn every_node_has_a_name_and_a_place_in_the_snapshot() {
+        let world = read_world(DEFAULT_WORLD).unwrap();
+        let m = mesh();
+        let (placed, tints, sum) = build(&world, &m);
+        let names = names_file(&world, &m, &sum, &placed, &tints, SNAPSHOT_SIZE, SNAPSHOT_ANGLE_DEG);
+        let nodes = names["nodes"].as_array().unwrap();
+        assert_eq!(nodes.len(), 14);
+        let standing = |name: &str| nodes.iter().find(|n| n["name"] == name).unwrap()["standing"].as_str().unwrap().to_string();
+        assert_eq!(standing("northGate"), "answers");
+        assert_eq!(standing("ironGate"), "silent");
+        assert_eq!(standing("southGate"), "outside");
+        assert_eq!(standing("Router"), "machine");
+        for n in nodes.iter().chain(names["zones"].as_array().unwrap()) {
+            for v in n["at"].as_array().unwrap() {
+                assert!((0.0..=1.0).contains(&v.as_f64().unwrap()), "{} is outside the picture", n["name"]);
+            }
+        }
+        assert_eq!(names["mesh"]["answering"], 2);
+        assert_eq!(names["mesh"]["level"], false);
+        assert!(title(&m, &sum).contains("2 of 10 gates answer in the mesh, 1 silent · not level"));
+    }
+
+    #[test]
     fn the_built_in_world_reads_and_its_links_end_at_nodes() {
         let world = read_world(DEFAULT_WORLD).unwrap();
         assert_eq!(world.nodes.iter().filter(|n| n.kind == Kind::Gate).count(), 10);
@@ -713,7 +833,7 @@ mod tests {
         let m = Mesh { asked: Some("test".into()), bodies: read_mesh(&answer).unwrap() };
         let (_, _, sum) = build(&read_world(DEFAULT_WORLD).unwrap(), &m);
         assert_eq!(sum.level, Some(true));
-        assert!(title(&m, &sum).contains("2 of 10 gates answer in the mesh · level"));
+        assert!(title(&m, &sum).contains("2 of 10 gates answer in the mesh, 1 silent · level"));
     }
 
     #[test]
