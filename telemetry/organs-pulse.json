@@ -1,0 +1,68 @@
+{
+  "ok": false,
+  "law": "ATOMIC :7780 \u2192 Fleet :11435 \u2192 Polaris :11434; Node toad/barra/coral; Comfy :8188",
+  "mantle": "all-games / ludoSpring \u2192 KenshiReborn",
+  "ts": "2026-12-09T21:29:37.222716+00:00",
+  "organs": {
+    "atomic_mouth": {
+      "ok": false,
+      "error": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+    },
+    "fleet_spine": {
+      "ok": false,
+      "error": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+    },
+    "polaris_tongue": {
+      "ok": false,
+      "error": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"
+    },
+    "comfy_media": {
+      "ok": true,
+      "status": 200,
+      "bytes": 1552,
+      "comfy": "0.47.5",
+      "gpu": "cuda:0 NVIDIA GeForce RTX 5090 : cudaMallocAsync"
+    },
+    "toadstool_discover": {
+      "ok": false,
+      "port": 7792,
+      "error": "timed out"
+    },
+    "barracuda_stream": {
+      "ok": false,
+      "port": 7793,
+      "error": "timed out"
+    },
+    "coralreef_distribute": {
+      "ok": false,
+      "port": 7794,
+      "error": "timed out"
+    },
+    "unet_loader_gguf": {
+      "ok": true,
+      "status": 200,
+      "empty": false
+    },
+    "sulphur_nest": {
+      "path": "N:\\comfy\\models\\diffusion_models\\Sulphur-3-Q4_K_M.gguf",
+      "ok": true
+    }
+  },
+  "nodes_up": 0,
+  "next": [
+    "absorb_all_games.py --evolve",
+    "evolve via Fleet (or ATOMIC clients on /v1)",
+    "barraCuda/coralReef for GPU stream/distribute assist",
+    "Comfy Sulphur when UnetLoaderGGUF ok"
+  ],
+  "openai_base": null,
+  "evolve_mouth": null,
+  "compute_backend": {
+    "law": "NODE=compute \u00b7 Ollama=tongue \u00b7 Comfy=media \u00b7 ATOMIC=tip",
+    "barracuda": "127.0.0.1:7793",
+    "toadstool": "127.0.0.1:7792",
+    "coralreef": "127.0.0.1:7794",
+    "nodes_up": 0,
+    "facade": "N:\\Gaia\\data\\gut\\node-atomic-facade.json"
+  }
+}

@@ -24,5 +24,20 @@
   ],
   "title_count": 2,
   "jsonl": "C:\\ProgramData\\Gaia\\gpu-game-profile.jsonl",
-  "ts": "2026-12-09T21:12:40.799670+00:00"
+  "ts": "2026-12-09T21:30:03.629610+00:00",
+  "evolutions": [
+    {
+      "title": "Kenshi",
+      "path": "telemetry/evolutions/Kenshi.md",
+      "model": "hermes4:14b",
+      "mouth": "http://127.0.0.1:11434/api/generate"
+    },
+    {
+      "title": "Satisfactory",
+      "path": "telemetry/evolutions/Satisfactory.md",
+      "model": "rpmax:12b",
+      "mouth": "http://127.0.0.1:11434/api/generate"
+    }
+  ],
+  "evolved_at": "2026-12-09T21:32:18.565242+00:00"
 }
