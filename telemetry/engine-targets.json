@@ -1,0 +1,122 @@
+{
+  "law": "Ogre + MeitouClient are teachers; ORC is the sovereign student",
+  "absorbed_at": "2026-12-09T14:47:52.763590+00:00",
+  "teachers": [
+    {
+      "teacher": "ogre",
+      "alive": true,
+      "kenshi_root": "M:\\SteamLibrary\\steamapps\\common\\Kenshi",
+      "markers": [
+        {
+          "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\OgreMain_x64.dll",
+          "alive": true
+        },
+        {
+          "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\RenderSystem_Direct3D11_x64.dll",
+          "alive": true
+        },
+        {
+          "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\RenderSystem_Vulkan_x64.dll",
+          "alive": true
+        },
+        {
+          "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\Plugins_x64.cfg",
+          "alive": true
+        },
+        {
+          "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data",
+          "alive": true
+        }
+      ],
+      "role": "stock Kenshi renderer + MeshSerializer teacher",
+      "upstream": "Lo-Fi Games Kenshi install (Ogre 1.x)",
+      "lessons": [
+        "SceneNode hierarchy + MovableObject attach",
+        "MeshSerializer_v1.8 / v1.100 chunk layout (mesh3d.rs)",
+        "Plugins_x64.cfg RenderSystem dropdown ABI",
+        ".mesh + .skeleton pairing for characters/animals",
+        "Material scripts under data/"
+      ],
+      "orc_hooks": [
+        "mesh3d.rs",
+        "ogre_plugin.rs",
+        "orc.rs Phase 1-3 ABI"
+      ]
+    },
+    {
+      "teacher": "meitou",
+      "alive": true,
+      "installs": [
+        {
+          "path": "C:\\Users\\mokke\\Desktop\\Meitou",
+          "entries": [
+            "launcher"
+          ]
+        },
+        {
+          "path": "C:\\Users\\mokke\\Desktop\\Gaia\\gardens\\spore\\meitou",
+          "entries": [
+            "README.md",
+            "STRIDE.md"
+          ]
+        },
+        {
+          "path": "C:\\Users\\mokke\\AppData\\Local\\Meitou",
+          "entries": [
+            "audio",
+            "benchmark",
+            "cardtrim",
+            "charlods",
+            "downloads",
+            "foliage",
+            "glass",
+            "icons",
+            "impostors",
+            "launcher.json",
+            "lods",
+            "meitou.user.json"
+          ]
+        }
+      ],
+      "releases": "https://github.com/VlcekM/MeitouClient/releases",
+      "role": "open reimplementation teacher (Vulkan / formats research)",
+      "upstream": "https://github.com/VlcekM/MeitouClient",
+      "site": "https://meitou.kenshi.wiki/",
+      "license_law": "GPL-3 \u2014 read docs, evolve ideas; never paste their sources here",
+      "lessons": [
+        "Native Vulkan frame loop: pre-frame uploads \u2192 draw primary",
+        "Eye-relative render origin for large Kenshi world precision",
+        "Neutral GPU resource layer (handles, not API objects in renderers)",
+        "Documented Ogre mesh/material/skeleton format research",
+        "Bindless tables + pipeline creation logging for driver faults",
+        "Faithful vs Meitou-default graphics switches"
+      ],
+      "orc_hooks": [
+        "orc.rs Phase 4 DrawList",
+        "Phase 5 wgpu issue",
+        "resource layer vocabulary"
+      ]
+    },
+    {
+      "teacher": "orc",
+      "alive": true,
+      "role": "sovereign third path \u2014 KenshiReborn",
+      "upstream": "engine/kenshi-reborn (Rust + wgpu)",
+      "lessons": [
+        "SceneManager::flatten \u2192 DrawList (Phase 4)",
+        "Dual-teacher absorb without GPL contamination",
+        "All-games mantle drinks GPU joules while engines teach structure"
+      ],
+      "orc_hooks": [
+        "--orc",
+        "telemetry/orc-phase4.json"
+      ]
+    }
+  ],
+  "next": [
+    "cargo run --release -- --orc",
+    "Play stock Kenshi (Ogre) and MeitouClient sessions \u2192 absorb_all_games",
+    "Phase 5: DrawList \u2192 wgpu command encode",
+    "Keep MeitouClient sources out of this tree (GPL boundary)"
+  ]
+}

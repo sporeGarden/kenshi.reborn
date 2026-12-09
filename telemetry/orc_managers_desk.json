@@ -1,0 +1,37 @@
+{
+  "next_id": 6,
+  "buffers": {
+    "1": {
+      "kind": "Vertex",
+      "bytes": 0,
+      "label": "hub-sky/terrain-vb"
+    },
+    "2": {
+      "kind": "Index",
+      "bytes": 0,
+      "label": "hub-sky/terrain-ib"
+    }
+  },
+  "textures": {
+    "3": {
+      "width": 1,
+      "height": 1,
+      "format": "rgba8",
+      "label": "hub-sky/starfield-stub"
+    }
+  },
+  "programs": {
+    "5": {
+      "stage": "fs",
+      "entry": "fs_main",
+      "label": "hub-sky/unlit-fs"
+    },
+    "4": {
+      "stage": "vs",
+      "entry": "vs_main",
+      "label": "hub-sky/unlit-vs"
+    }
+  },
+  "backend": "desk-seed-hub-hill-sky",
+  "law": "wave 6d will bind these handles to wgpu; today = vocabulary only"
+}

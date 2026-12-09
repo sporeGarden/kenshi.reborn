@@ -1,0 +1,37 @@
+{
+  "title": "Kenshi",
+  "samples": 123,
+  "doctrine": "shadow_invert",
+  "thermal": {
+    "avg_c": 37.86,
+    "peak_c": 51.0,
+    "min_c": 34.0
+  },
+  "power": {
+    "avg_w": 67.85,
+    "peak_w": 407.0,
+    "min_w": 34.8
+  },
+  "gpu": {
+    "avg_util_pct": 9.33,
+    "peak_util_pct": 74.0,
+    "avg_clock_mhz": 1320.33
+  },
+  "fan": {
+    "avg_pct": 30.17,
+    "peak_pct": 37.0
+  },
+  "efficiency": {
+    "avg_qpw": 0.11,
+    "note": "qpw = quality-per-watt proxy from envelope"
+  },
+  "mode_hist": {
+    "idle": 0,
+    "cruise": 3,
+    "sustain": 0,
+    "burst": 0,
+    "other": 120
+  },
+  "updated": "2026-12-09T21:12:40.798669+00:00",
+  "source": "ProgramData/Gaia/gpu-game-profile.jsonl"
+}

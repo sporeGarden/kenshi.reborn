@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "mantle": "all-games",
+  "law": "Kenshi was proof #1; sourDough absorbs every title",
+  "parent": "https://github.com/syntheticChemistry/ludoSpring",
+  "child": "https://github.com/sporeGarden/kenshi.reborn",
+  "titles": [
+    {
+      "title": "Satisfactory",
+      "samples": 320,
+      "avg_w": 272.41,
+      "peak_c": 68.0,
+      "avg_util": 88.96,
+      "profile": "telemetry/game-profiles/Satisfactory.json"
+    },
+    {
+      "title": "Kenshi",
+      "samples": 123,
+      "avg_w": 67.85,
+      "peak_c": 51.0,
+      "avg_util": 9.33,
+      "profile": "telemetry/game-profiles/Kenshi.json"
+    }
+  ],
+  "title_count": 2,
+  "jsonl": "C:\\ProgramData\\Gaia\\gpu-game-profile.jsonl",
+  "ts": "2026-12-09T21:12:40.799670+00:00"
+}

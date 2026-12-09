@@ -1,0 +1,450 @@
+{
+  "bit": "5b-juice",
+  "encode": {
+    "backend": "Vulkan",
+    "draws": 12,
+    "encode_frames": 12,
+    "encode_ms": 489.4719,
+    "error": null,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "height": 720,
+    "indices": 78864,
+    "normal_draws": 12,
+    "ok": true,
+    "png": "C:\\Users\\mokke\\Desktop\\KenshiReborn\\engine\\kenshi-reborn\\..\\..\\telemetry\\orc_hub_sky.png",
+    "textured_draws": 12,
+    "verts": 98850,
+    "width": 1280
+  },
+  "law": "desk juice — Kenshi D3D11 still plays",
+  "loaded": [
+    {
+      "inds": 10590,
+      "mesh_id": 0,
+      "name": "Stem_Hub",
+      "node": 1,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\newland\\Assets\\Things\\Stem_Hub.mesh",
+      "verts": 10590
+    },
+    {
+      "inds": 16044,
+      "mesh_id": 1,
+      "name": "PlankrouteHUB",
+      "node": 2,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\newland\\Assets\\Things\\PlankrouteHUB.mesh",
+      "verts": 16044
+    },
+    {
+      "inds": 5898,
+      "mesh_id": 2,
+      "name": "Camp_tent2",
+      "node": 3,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\furniture\\new_furniture01\\Camp_tent2.mesh",
+      "verts": 5898
+    },
+    {
+      "inds": 5595,
+      "mesh_id": 3,
+      "name": "Camp_tent1",
+      "node": 4,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\furniture\\new_furniture01\\Camp_tent1.mesh",
+      "verts": 5595
+    },
+    {
+      "inds": 2250,
+      "mesh_id": 4,
+      "name": "Cliffnail_03",
+      "node": 5,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\newland\\Assets\\Rocks\\Cliffnail_03.mesh",
+      "verts": 2250
+    },
+    {
+      "inds": 12552,
+      "mesh_id": 5,
+      "name": "AngledOutcrop01",
+      "node": 6,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\newland\\Assets\\Rocks\\AngledOutcrop01.mesh",
+      "verts": 12552
+    },
+    {
+      "inds": 2988,
+      "mesh_id": 6,
+      "name": "AirRock01",
+      "node": 7,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\newland\\Assets\\Rocks\\AirRock01.mesh",
+      "verts": 2988
+    },
+    {
+      "inds": 594,
+      "mesh_id": 7,
+      "name": "Canyon_BLock_Smaller06_FLINT",
+      "node": 8,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\newland\\Assets\\Rocks\\Canyon_BLock_Smaller06_FLINT.mesh",
+      "verts": 594
+    },
+    {
+      "inds": 276,
+      "mesh_id": 8,
+      "name": "signboard2 trade",
+      "node": 9,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\misc\\signboard2 trade.mesh",
+      "verts": 276
+    },
+    {
+      "inds": 2091,
+      "mesh_id": 9,
+      "name": "Outhouse_WoodParts",
+      "node": 10,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\StormBuildings\\Outhouse_WoodParts.mesh",
+      "verts": 2091
+    },
+    {
+      "inds": 11352,
+      "mesh_id": 10,
+      "name": "bull",
+      "node": 11,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\meshes\\bull.mesh",
+      "verts": 22704
+    },
+    {
+      "inds": 8634,
+      "mesh_id": 11,
+      "name": "goat",
+      "node": 12,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\meshes\\goat.mesh",
+      "verts": 17268
+    }
+  ],
+  "locale": "hub-hill-sky",
+  "managers": {
+    "backend": "wgpu-bound-hub-hill-sky",
+    "buffers": 3,
+    "programs": 2,
+    "textures": 2
+  },
+  "materials": [
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "02-Default",
+      "mesh_name": "Stem_Hub",
+      "normal_height": 1024,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "normal_width": 1024,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "09-Default",
+      "mesh_name": "PlankrouteHUB",
+      "normal_height": 2048,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\items\\armour\\plainchain_n.dds",
+      "normal_width": 2048,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "StaticObject",
+      "mesh_name": "Camp_tent2",
+      "normal_height": 1024,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "normal_width": 1024,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "StaticObject",
+      "mesh_name": "Camp_tent1",
+      "normal_height": 1024,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "normal_width": 1024,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "default",
+      "mesh_name": "Cliffnail_03",
+      "normal_height": 1024,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\clipboard_image_n.png",
+      "normal_width": 1024,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "default",
+      "mesh_name": "AngledOutcrop01",
+      "normal_height": 1024,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "normal_width": 1024,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "default",
+      "mesh_name": "AirRock01",
+      "normal_height": 1024,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "normal_width": 1024,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "09-Default",
+      "mesh_name": "Canyon_BLock_Smaller06_FLINT",
+      "normal_height": 1024,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\Cannibal_Camp\\CannibalCamp_SpikeyCage_NML_HI.dds",
+      "normal_width": 2048,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\Cannibal_Camp\\CannibalCamp_SpikeyCage_DIF_HI.dds",
+      "width": 2048
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 2048,
+      "loaded": true,
+      "material_name": "StaticObject",
+      "mesh_name": "signboard2 trade",
+      "normal_height": 2048,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\sign.dds",
+      "normal_width": 2048,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\sign.dds",
+      "width": 2048
+    },
+    {
+      "ambient": [
+        0.5879999995231628,
+        0.5879999995231628,
+        0.5879999995231628,
+        1.0
+      ],
+      "diffuse": [
+        0.5879999995231628,
+        0.5879999995231628,
+        0.5879999995231628,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "Standard_15thhnth",
+      "mesh_name": "Outhouse_WoodParts",
+      "normal_height": 1024,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "normal_width": 1024,
+      "source": "script:M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\blackmarket\\nth.material+mesh-stem",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\materials\\20051009_0052_0001.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "StaticObject",
+      "mesh_name": "bull",
+      "normal_height": 1024,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\textures\\bull_normal.dds",
+      "normal_width": 1024,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\textures\\bull_diffuse.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "StaticObject",
+      "mesh_name": "goat",
+      "normal_height": 512,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\textures\\goat_normal_HI.dds",
+      "normal_width": 512,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\textures\\goat_diffuse_HI.dds",
+      "width": 1024
+    }
+  ],
+  "missing": [],
+  "stats": {
+    "draws": 12,
+    "ib_bytes": 315456,
+    "inds": 78864,
+    "meshes": 12,
+    "nodes": 13,
+    "vb_bytes": 4744800,
+    "verts": 98850
+  },
+  "version": "0.9.8"
+}

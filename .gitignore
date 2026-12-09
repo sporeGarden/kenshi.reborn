@@ -6,3 +6,13 @@ repos/
 data/nexus-api-key.json
 
 data/keys/
+
+# rust build (all crates)
+**/target/
+# python
+**/__pycache__/
+*.pyc
+# local planner runtime stamps
+data/planner/live.json
+data/planner/eye.json
+telemetry/*.jsonl

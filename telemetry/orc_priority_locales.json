@@ -1,0 +1,2314 @@
+{
+  "mined_at": "2026-12-09T17:38:46.958291+00:00",
+  "root": "C:\\Users\\mokke\\AppData\\Local\\kenshi\\save",
+  "law": "@ in save name = Kevin prior exploration \u00b7 weight 3x; named trail 2x; auto/quick 1x",
+  "save_count": 23,
+  "at_saves": [
+    "staring@sky",
+    "zagan@return",
+    "zagan@water",
+    "gaia.root@reborn.kensh_oOo_i!"
+  ],
+  "at_detail": [
+    {
+      "name": "staring@sky",
+      "is_at": true,
+      "mtime": "2026-11-30T20:38:55.6807943-05:00",
+      "zone_count": 81,
+      "centroid": {
+        "y": 40.7,
+        "x": 12.5
+      },
+      "bbox": {
+        "xmax": 26,
+        "ymax": 53,
+        "xmin": 0,
+        "ymin": 19
+      },
+      "nearest_town": {
+        "name": "Last Stand",
+        "faction": "Shek Kingdom",
+        "dist": 5.09
+      },
+      "narrative": "Hub hill / sky stare",
+      "heaviest": [
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3035888
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2400136
+        },
+        {
+          "zone": "zone.16.32",
+          "bytes": 1560660
+        },
+        {
+          "zone": "zone.16.33",
+          "bytes": 1326035
+        }
+      ],
+      "platoon_count": 417,
+      "weight": 3.0
+    },
+    {
+      "name": "zagan@return",
+      "is_at": true,
+      "mtime": "2026-11-30T14:33:18.5800708-05:00",
+      "zone_count": 264,
+      "centroid": {
+        "y": 32.5,
+        "x": 25.3
+      },
+      "bbox": {
+        "xmax": 63,
+        "ymax": 62,
+        "xmin": 0,
+        "ymin": 0
+      },
+      "nearest_town": {
+        "name": "Stoat",
+        "faction": "United Cities",
+        "dist": 1.77
+      },
+      "narrative": "wide return roam",
+      "heaviest": [
+        {
+          "zone": "zone.62.32",
+          "bytes": 3847498
+        },
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.46.16",
+          "bytes": 3450380
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3025232
+        },
+        {
+          "zone": "zone.47.16",
+          "bytes": 2517059
+        }
+      ],
+      "platoon_count": 1459,
+      "weight": 3.0
+    },
+    {
+      "name": "zagan@water",
+      "is_at": true,
+      "mtime": "2026-11-30T10:53:16.9900708-05:00",
+      "zone_count": 116,
+      "centroid": {
+        "y": 40.9,
+        "x": 15.7
+      },
+      "bbox": {
+        "xmax": 33,
+        "ymax": 53,
+        "xmin": 0,
+        "ymin": 19
+      },
+      "nearest_town": {
+        "name": "Last Stand",
+        "faction": "Shek Kingdom",
+        "dist": 3.91
+      },
+      "narrative": "water / swamp edge",
+      "heaviest": [
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3025232
+        },
+        {
+          "zone": "zone.21.42",
+          "bytes": 2400955
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2400136
+        },
+        {
+          "zone": "zone.16.32",
+          "bytes": 1560660
+        }
+      ],
+      "platoon_count": 588,
+      "weight": 3.0
+    },
+    {
+      "name": "gaia.root@reborn.kensh_oOo_i!",
+      "is_at": true,
+      "mtime": "2026-11-18T06:39:31.4427491-05:00",
+      "zone_count": 28,
+      "centroid": {
+        "y": 42.8,
+        "x": 23.4
+      },
+      "bbox": {
+        "xmax": 29,
+        "ymax": 50,
+        "xmin": 16,
+        "ymin": 19
+      },
+      "nearest_town": {
+        "name": "Shark",
+        "faction": "The Swamp",
+        "dist": 3.13
+      },
+      "narrative": "root / reborn",
+      "heaviest": [
+        {
+          "zone": "zone.25.50",
+          "bytes": 1452053
+        },
+        {
+          "zone": "zone.25.49",
+          "bytes": 1133428
+        },
+        {
+          "zone": "zone.16.40",
+          "bytes": 589862
+        },
+        {
+          "zone": "zone.19.40",
+          "bytes": 505084
+        },
+        {
+          "zone": "zone.18.39",
+          "bytes": 286167
+        }
+      ],
+      "platoon_count": 221,
+      "weight": 3.0
+    }
+  ],
+  "exploration_trail": [
+    {
+      "name": "slave_start",
+      "is_at": false,
+      "mtime": "2026-04-17T12:55:32.2664563-04:00",
+      "zone_count": 12,
+      "centroid": {
+        "y": 19.2,
+        "x": 22.2
+      },
+      "bbox": {
+        "xmax": 25,
+        "ymax": 21,
+        "xmin": 20,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "World's End",
+        "faction": "Tech Hunters",
+        "dist": 3.96
+      },
+      "narrative": "Rebirth / slave start",
+      "heaviest": [
+        {
+          "zone": "zone.21.19",
+          "bytes": 571294
+        },
+        {
+          "zone": "zone.21.20",
+          "bytes": 446905
+        },
+        {
+          "zone": "zone.23.18",
+          "bytes": 284612
+        },
+        {
+          "zone": "zone.22.20",
+          "bytes": 233210
+        },
+        {
+          "zone": "zone.24.18",
+          "bytes": 168933
+        }
+      ],
+      "platoon_count": 62,
+      "weight": 2.0
+    },
+    {
+      "name": "escaping",
+      "is_at": false,
+      "mtime": "2026-04-18T19:11:11.3710945-04:00",
+      "zone_count": 12,
+      "centroid": {
+        "y": 19.2,
+        "x": 22.2
+      },
+      "bbox": {
+        "xmax": 25,
+        "ymax": 21,
+        "xmin": 20,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "World's End",
+        "faction": "Tech Hunters",
+        "dist": 3.96
+      },
+      "narrative": "Rebirth escape",
+      "heaviest": [
+        {
+          "zone": "zone.21.19",
+          "bytes": 649958
+        },
+        {
+          "zone": "zone.21.20",
+          "bytes": 492408
+        },
+        {
+          "zone": "zone.23.18",
+          "bytes": 284612
+        },
+        {
+          "zone": "zone.22.20",
+          "bytes": 233210
+        },
+        {
+          "zone": "zone.24.18",
+          "bytes": 162368
+        }
+      ],
+      "platoon_count": 69,
+      "weight": 2.0
+    },
+    {
+      "name": "at the hub",
+      "is_at": false,
+      "mtime": "2026-04-19T10:08:29.4837248-04:00",
+      "zone_count": 55,
+      "centroid": {
+        "y": 26,
+        "x": 23.1
+      },
+      "bbox": {
+        "xmax": 27,
+        "ymax": 35,
+        "xmin": 19,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "Mongrel",
+        "faction": "Mongrel",
+        "dist": 2.1
+      },
+      "narrative": "The Hub",
+      "heaviest": [
+        {
+          "zone": "zone.23.22",
+          "bytes": 2485541
+        },
+        {
+          "zone": "zone.24.27",
+          "bytes": 2000607
+        },
+        {
+          "zone": "zone.24.22",
+          "bytes": 1709898
+        },
+        {
+          "zone": "zone.21.19",
+          "bytes": 649962
+        },
+        {
+          "zone": "zone.25.34",
+          "bytes": 608422
+        }
+      ],
+      "platoon_count": 200,
+      "weight": 2.0
+    },
+    {
+      "name": "first raid",
+      "is_at": false,
+      "mtime": "2026-04-19T16:43:56.0024785-04:00",
+      "zone_count": 72,
+      "centroid": {
+        "y": 26.8,
+        "x": 23.5
+      },
+      "bbox": {
+        "xmax": 30,
+        "ymax": 35,
+        "xmin": 19,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "Mongrel",
+        "faction": "Mongrel",
+        "dist": 2.62
+      },
+      "narrative": "near Hub / early raid",
+      "heaviest": [
+        {
+          "zone": "zone.23.22",
+          "bytes": 2485541
+        },
+        {
+          "zone": "zone.19.29",
+          "bytes": 2042300
+        },
+        {
+          "zone": "zone.24.27",
+          "bytes": 2000607
+        },
+        {
+          "zone": "zone.24.22",
+          "bytes": 1709898
+        },
+        {
+          "zone": "zone.21.19",
+          "bytes": 649962
+        }
+      ],
+      "platoon_count": 239,
+      "weight": 2.0
+    },
+    {
+      "name": "swampBaseRendevous",
+      "is_at": false,
+      "mtime": "2026-04-19T19:32:54.2015712-04:00",
+      "zone_count": 82,
+      "centroid": {
+        "y": 28,
+        "x": 22.8
+      },
+      "bbox": {
+        "xmax": 30,
+        "ymax": 39,
+        "xmin": 16,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "Black Desert City",
+        "faction": "Skeletons",
+        "dist": 2.01
+      },
+      "narrative": "The Swamp / Shark",
+      "heaviest": [
+        {
+          "zone": "zone.18.35",
+          "bytes": 2524349
+        },
+        {
+          "zone": "zone.23.22",
+          "bytes": 2485541
+        },
+        {
+          "zone": "zone.19.29",
+          "bytes": 2042300
+        },
+        {
+          "zone": "zone.24.27",
+          "bytes": 2000607
+        },
+        {
+          "zone": "zone.24.22",
+          "bytes": 1709898
+        }
+      ],
+      "platoon_count": 279,
+      "weight": 2.0
+    },
+    {
+      "name": "headedSouthRecruiting",
+      "is_at": false,
+      "mtime": "2026-04-21T09:29:12.4365084-04:00",
+      "zone_count": 135,
+      "centroid": {
+        "y": 32.5,
+        "x": 22.3
+      },
+      "bbox": {
+        "xmax": 37,
+        "ymax": 45,
+        "xmin": 9,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "The Hub",
+        "faction": "Holy Nation Outlaws",
+        "dist": 2.3
+      },
+      "narrative": "south recruit corridor",
+      "heaviest": [
+        {
+          "zone": "zone.18.35",
+          "bytes": 2546408
+        },
+        {
+          "zone": "zone.23.22",
+          "bytes": 2485541
+        },
+        {
+          "zone": "zone.19.29",
+          "bytes": 2042300
+        },
+        {
+          "zone": "zone.24.27",
+          "bytes": 2000607
+        },
+        {
+          "zone": "zone.10.41",
+          "bytes": 1862728
+        }
+      ],
+      "platoon_count": 461,
+      "weight": 2.0
+    },
+    {
+      "name": "SkinsAndStorkSplitToResettle",
+      "is_at": false,
+      "mtime": "2026-04-21T15:51:32.8334988-04:00",
+      "zone_count": 151,
+      "centroid": {
+        "y": 33.9,
+        "x": 21.9
+      },
+      "bbox": {
+        "xmax": 37,
+        "ymax": 54,
+        "xmin": 9,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "The Hub",
+        "faction": "Holy Nation Outlaws",
+        "dist": 2.36
+      },
+      "narrative": "split / resettle",
+      "heaviest": [
+        {
+          "zone": "zone.18.35",
+          "bytes": 2604702
+        },
+        {
+          "zone": "zone.12.35",
+          "bytes": 2540730
+        },
+        {
+          "zone": "zone.23.22",
+          "bytes": 2485541
+        },
+        {
+          "zone": "zone.19.29",
+          "bytes": 2042300
+        },
+        {
+          "zone": "zone.24.27",
+          "bytes": 2000607
+        }
+      ],
+      "platoon_count": 587,
+      "weight": 2.0
+    },
+    {
+      "name": "StorkReturns",
+      "is_at": false,
+      "mtime": "2026-04-21T20:58:37.7750839-04:00",
+      "zone_count": 172,
+      "centroid": {
+        "y": 35.6,
+        "x": 22.6
+      },
+      "bbox": {
+        "xmax": 37,
+        "ymax": 55,
+        "xmin": 9,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "Spring",
+        "faction": "Anti-Slavers",
+        "dist": 2.78
+      },
+      "narrative": "return corridor",
+      "heaviest": [
+        {
+          "zone": "zone.30.49",
+          "bytes": 2868891
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2604702
+        },
+        {
+          "zone": "zone.12.35",
+          "bytes": 2540730
+        },
+        {
+          "zone": "zone.23.22",
+          "bytes": 2485541
+        },
+        {
+          "zone": "zone.19.29",
+          "bytes": 2042300
+        }
+      ],
+      "platoon_count": 703,
+      "weight": 2.0
+    },
+    {
+      "name": "buildingAnArmy",
+      "is_at": false,
+      "mtime": "2026-04-22T11:22:46.6650748-04:00",
+      "zone_count": 151,
+      "centroid": {
+        "y": 33.9,
+        "x": 21.9
+      },
+      "bbox": {
+        "xmax": 37,
+        "ymax": 54,
+        "xmin": 9,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "The Hub",
+        "faction": "Holy Nation Outlaws",
+        "dist": 2.36
+      },
+      "narrative": "army build",
+      "heaviest": [
+        {
+          "zone": "zone.18.35",
+          "bytes": 2604702
+        },
+        {
+          "zone": "zone.12.35",
+          "bytes": 2540730
+        },
+        {
+          "zone": "zone.23.22",
+          "bytes": 2485541
+        },
+        {
+          "zone": "zone.19.29",
+          "bytes": 2042300
+        },
+        {
+          "zone": "zone.24.27",
+          "bytes": 2000607
+        }
+      ],
+      "platoon_count": 582,
+      "weight": 2.0
+    },
+    {
+      "name": "ScoutingTheHN",
+      "is_at": false,
+      "mtime": "2026-04-22T18:00:24.7259921-04:00",
+      "zone_count": 152,
+      "centroid": {
+        "y": 34,
+        "x": 21.8
+      },
+      "bbox": {
+        "xmax": 37,
+        "ymax": 54,
+        "xmin": 9,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "The Hub",
+        "faction": "Holy Nation Outlaws",
+        "dist": 2.34
+      },
+      "narrative": "Holy Nation scout",
+      "heaviest": [
+        {
+          "zone": "zone.18.35",
+          "bytes": 2604702
+        },
+        {
+          "zone": "zone.12.35",
+          "bytes": 2540730
+        },
+        {
+          "zone": "zone.23.22",
+          "bytes": 2485541
+        },
+        {
+          "zone": "zone.19.29",
+          "bytes": 2042300
+        },
+        {
+          "zone": "zone.18.51",
+          "bytes": 2004234
+        }
+      ],
+      "platoon_count": 592,
+      "weight": 2.0
+    },
+    {
+      "name": "highhQualWeaponsAndArmor",
+      "is_at": false,
+      "mtime": "2026-04-22T22:53:51.1050361-04:00",
+      "zone_count": 155,
+      "centroid": {
+        "y": 33.9,
+        "x": 21.9
+      },
+      "bbox": {
+        "xmax": 37,
+        "ymax": 54,
+        "xmin": 9,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "The Hub",
+        "faction": "Holy Nation Outlaws",
+        "dist": 2.36
+      },
+      "narrative": "gear farm",
+      "heaviest": [
+        {
+          "zone": "zone.12.35",
+          "bytes": 2540730
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2535634
+        },
+        {
+          "zone": "zone.23.22",
+          "bytes": 2485541
+        },
+        {
+          "zone": "zone.19.29",
+          "bytes": 2042300
+        },
+        {
+          "zone": "zone.18.51",
+          "bytes": 2004234
+        }
+      ],
+      "platoon_count": 605,
+      "weight": 2.0
+    },
+    {
+      "name": "brothersExploreShun",
+      "is_at": false,
+      "mtime": "2026-04-24T12:33:10.5785769-04:00",
+      "zone_count": 201,
+      "centroid": {
+        "y": 37.7,
+        "x": 19.5
+      },
+      "bbox": {
+        "xmax": 37,
+        "ymax": 62,
+        "xmin": 4,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "Admag",
+        "faction": "Shek Kingdom",
+        "dist": 3.02
+      },
+      "narrative": "Shun / brothers explore",
+      "heaviest": [
+        {
+          "zone": "zone.12.35",
+          "bytes": 2605134
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2552804
+        },
+        {
+          "zone": "zone.23.22",
+          "bytes": 2485541
+        },
+        {
+          "zone": "zone.14.56",
+          "bytes": 2456723
+        },
+        {
+          "zone": "zone.19.29",
+          "bytes": 2042300
+        }
+      ],
+      "platoon_count": 678,
+      "weight": 2.0
+    },
+    {
+      "name": "returnToShun",
+      "is_at": false,
+      "mtime": "2026-04-24T20:22:14.6080741-04:00",
+      "zone_count": 81,
+      "centroid": {
+        "y": 40.7,
+        "x": 12.5
+      },
+      "bbox": {
+        "xmax": 26,
+        "ymax": 53,
+        "xmin": 0,
+        "ymin": 19
+      },
+      "nearest_town": {
+        "name": "Last Stand",
+        "faction": "Shek Kingdom",
+        "dist": 5.09
+      },
+      "narrative": "return to Shun",
+      "heaviest": [
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3035888
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2400136
+        },
+        {
+          "zone": "zone.16.32",
+          "bytes": 1560660
+        },
+        {
+          "zone": "zone.16.33",
+          "bytes": 1326035
+        }
+      ],
+      "platoon_count": 409,
+      "weight": 2.0
+    },
+    {
+      "name": "gaia.root@reborn.kensh_oOo_i!",
+      "is_at": true,
+      "mtime": "2026-11-18T06:39:31.4427491-05:00",
+      "zone_count": 28,
+      "centroid": {
+        "y": 42.8,
+        "x": 23.4
+      },
+      "bbox": {
+        "xmax": 29,
+        "ymax": 50,
+        "xmin": 16,
+        "ymin": 19
+      },
+      "nearest_town": {
+        "name": "Shark",
+        "faction": "The Swamp",
+        "dist": 3.13
+      },
+      "narrative": "root / reborn",
+      "heaviest": [
+        {
+          "zone": "zone.25.50",
+          "bytes": 1452053
+        },
+        {
+          "zone": "zone.25.49",
+          "bytes": 1133428
+        },
+        {
+          "zone": "zone.16.40",
+          "bytes": 589862
+        },
+        {
+          "zone": "zone.19.40",
+          "bytes": 505084
+        },
+        {
+          "zone": "zone.18.39",
+          "bytes": 286167
+        }
+      ],
+      "platoon_count": 221,
+      "weight": 3.0
+    },
+    {
+      "name": "kenshi.2",
+      "is_at": false,
+      "mtime": "2026-11-30T09:04:05.0074839-05:00",
+      "zone_count": 9,
+      "centroid": {
+        "y": 19.7,
+        "x": 21.1
+      },
+      "bbox": {
+        "xmax": 22,
+        "ymax": 21,
+        "xmin": 20,
+        "ymin": 18
+      },
+      "nearest_town": {
+        "name": "World's End",
+        "faction": "Tech Hunters",
+        "dist": 4.53
+      },
+      "narrative": "early plate",
+      "heaviest": [
+        {
+          "zone": "zone.21.19",
+          "bytes": 1486230
+        },
+        {
+          "zone": "zone.22.19",
+          "bytes": 520034
+        },
+        {
+          "zone": "zone.21.20",
+          "bytes": 504421
+        },
+        {
+          "zone": "zone.22.20",
+          "bytes": 255085
+        },
+        {
+          "zone": "zone.21.18",
+          "bytes": 114760
+        }
+      ],
+      "platoon_count": 103,
+      "weight": 2.0
+    },
+    {
+      "name": "zagan@water",
+      "is_at": true,
+      "mtime": "2026-11-30T10:53:16.9900708-05:00",
+      "zone_count": 116,
+      "centroid": {
+        "y": 40.9,
+        "x": 15.7
+      },
+      "bbox": {
+        "xmax": 33,
+        "ymax": 53,
+        "xmin": 0,
+        "ymin": 19
+      },
+      "nearest_town": {
+        "name": "Last Stand",
+        "faction": "Shek Kingdom",
+        "dist": 3.91
+      },
+      "narrative": "water / swamp edge",
+      "heaviest": [
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3025232
+        },
+        {
+          "zone": "zone.21.42",
+          "bytes": 2400955
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2400136
+        },
+        {
+          "zone": "zone.16.32",
+          "bytes": 1560660
+        }
+      ],
+      "platoon_count": 588,
+      "weight": 3.0
+    },
+    {
+      "name": "autosave2",
+      "is_at": false,
+      "mtime": "2026-11-30T12:17:40.2456232-05:00",
+      "zone_count": 142,
+      "centroid": {
+        "y": 36.9,
+        "x": 13.9
+      },
+      "bbox": {
+        "xmax": 33,
+        "ymax": 53,
+        "xmin": 0,
+        "ymin": 5
+      },
+      "nearest_town": {
+        "name": "Last Stand",
+        "faction": "Shek Kingdom",
+        "dist": 2.1
+      },
+      "narrative": "autosave mid",
+      "heaviest": [
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3025232
+        },
+        {
+          "zone": "zone.21.42",
+          "bytes": 2400955
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2400136
+        },
+        {
+          "zone": "zone.16.32",
+          "bytes": 1560660
+        }
+      ],
+      "platoon_count": 682,
+      "weight": 1.0
+    },
+    {
+      "name": "circleign kenshi!",
+      "is_at": false,
+      "mtime": "2026-11-30T14:13:48.8790313-05:00",
+      "zone_count": 257,
+      "centroid": {
+        "y": 31.8,
+        "x": 25.8
+      },
+      "bbox": {
+        "xmax": 63,
+        "ymax": 61,
+        "xmin": 0,
+        "ymin": 0
+      },
+      "nearest_town": {
+        "name": "Stoat",
+        "faction": "United Cities",
+        "dist": 1.7
+      },
+      "narrative": "wide circle",
+      "heaviest": [
+        {
+          "zone": "zone.62.32",
+          "bytes": 3847498
+        },
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.46.16",
+          "bytes": 3450380
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3025232
+        },
+        {
+          "zone": "zone.47.16",
+          "bytes": 2517059
+        }
+      ],
+      "platoon_count": 1388,
+      "weight": 2.0
+    },
+    {
+      "name": "autosave0",
+      "is_at": false,
+      "mtime": "2026-11-30T14:26:34.6224372-05:00",
+      "zone_count": 263,
+      "centroid": {
+        "y": 32.5,
+        "x": 25.4
+      },
+      "bbox": {
+        "xmax": 63,
+        "ymax": 62,
+        "xmin": 0,
+        "ymin": 0
+      },
+      "nearest_town": {
+        "name": "Stoat",
+        "faction": "United Cities",
+        "dist": 1.68
+      },
+      "narrative": "autosave mid",
+      "heaviest": [
+        {
+          "zone": "zone.62.32",
+          "bytes": 3847498
+        },
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.46.16",
+          "bytes": 3450380
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3025232
+        },
+        {
+          "zone": "zone.47.16",
+          "bytes": 2517059
+        }
+      ],
+      "platoon_count": 1460,
+      "weight": 1.0
+    },
+    {
+      "name": "zagan@return",
+      "is_at": true,
+      "mtime": "2026-11-30T14:33:18.5800708-05:00",
+      "zone_count": 264,
+      "centroid": {
+        "y": 32.5,
+        "x": 25.3
+      },
+      "bbox": {
+        "xmax": 63,
+        "ymax": 62,
+        "xmin": 0,
+        "ymin": 0
+      },
+      "nearest_town": {
+        "name": "Stoat",
+        "faction": "United Cities",
+        "dist": 1.77
+      },
+      "narrative": "wide return roam",
+      "heaviest": [
+        {
+          "zone": "zone.62.32",
+          "bytes": 3847498
+        },
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.46.16",
+          "bytes": 3450380
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3025232
+        },
+        {
+          "zone": "zone.47.16",
+          "bytes": 2517059
+        }
+      ],
+      "platoon_count": 1459,
+      "weight": 3.0
+    },
+    {
+      "name": "staring@sky",
+      "is_at": true,
+      "mtime": "2026-11-30T20:38:55.6807943-05:00",
+      "zone_count": 81,
+      "centroid": {
+        "y": 40.7,
+        "x": 12.5
+      },
+      "bbox": {
+        "xmax": 26,
+        "ymax": 53,
+        "xmin": 0,
+        "ymin": 19
+      },
+      "nearest_town": {
+        "name": "Last Stand",
+        "faction": "Shek Kingdom",
+        "dist": 5.09
+      },
+      "narrative": "Hub hill / sky stare",
+      "heaviest": [
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3035888
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2400136
+        },
+        {
+          "zone": "zone.16.32",
+          "bytes": 1560660
+        },
+        {
+          "zone": "zone.16.33",
+          "bytes": 1326035
+        }
+      ],
+      "platoon_count": 417,
+      "weight": 3.0
+    },
+    {
+      "name": "autosave1",
+      "is_at": false,
+      "mtime": "2026-11-30T21:06:31.5666536-05:00",
+      "zone_count": 86,
+      "centroid": {
+        "y": 40.5,
+        "x": 12.8
+      },
+      "bbox": {
+        "xmax": 26,
+        "ymax": 53,
+        "xmin": 0,
+        "ymin": 19
+      },
+      "nearest_town": {
+        "name": "Last Stand",
+        "faction": "Shek Kingdom",
+        "dist": 4.74
+      },
+      "narrative": "autosave tip",
+      "heaviest": [
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3035888
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2421808
+        },
+        {
+          "zone": "zone.16.32",
+          "bytes": 1560660
+        },
+        {
+          "zone": "zone.16.33",
+          "bytes": 1326035
+        }
+      ],
+      "platoon_count": 467,
+      "weight": 1.0
+    },
+    {
+      "name": "quicksave",
+      "is_at": false,
+      "mtime": "2026-12-09T12:21:48.0856058-05:00",
+      "zone_count": 84,
+      "centroid": {
+        "y": 40.6,
+        "x": 12.7
+      },
+      "bbox": {
+        "xmax": 26,
+        "ymax": 53,
+        "xmin": 0,
+        "ymin": 19
+      },
+      "nearest_town": {
+        "name": "Last Stand",
+        "faction": "Shek Kingdom",
+        "dist": 4.88
+      },
+      "narrative": "live tip",
+      "heaviest": [
+        {
+          "zone": "zone.7.50",
+          "bytes": 3490943
+        },
+        {
+          "zone": "zone.9.41",
+          "bytes": 3035888
+        },
+        {
+          "zone": "zone.18.35",
+          "bytes": 2427409
+        },
+        {
+          "zone": "zone.16.32",
+          "bytes": 1575352
+        },
+        {
+          "zone": "zone.16.33",
+          "bytes": 1304558
+        }
+      ],
+      "platoon_count": 443,
+      "weight": 1.0
+    }
+  ],
+  "priority_locales": [
+    {
+      "zone": "zone.23.19",
+      "x": 23,
+      "y": 19,
+      "heat": 44.0,
+      "bytes": 219685,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "World's End",
+      "town_dist": 3.61
+    },
+    {
+      "zone": "zone.20.32",
+      "x": 20,
+      "y": 32,
+      "heat": 40.0,
+      "bytes": 631558,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 0.5
+    },
+    {
+      "zone": "zone.26.33",
+      "x": 26,
+      "y": 33,
+      "heat": 40.0,
+      "bytes": 191517,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Stoat",
+      "town_dist": 1.0
+    },
+    {
+      "zone": "zone.26.34",
+      "x": 26,
+      "y": 34,
+      "heat": 40.0,
+      "bytes": 27259,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Stoat",
+      "town_dist": 1.41
+    },
+    {
+      "zone": "zone.21.31",
+      "x": 21,
+      "y": 31,
+      "heat": 37.0,
+      "bytes": 269617,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 1.8
+    },
+    {
+      "zone": "zone.20.33",
+      "x": 20,
+      "y": 33,
+      "heat": 37.0,
+      "bytes": 189749,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 0.5
+    },
+    {
+      "zone": "zone.21.32",
+      "x": 21,
+      "y": 32,
+      "heat": 37.0,
+      "bytes": 17785,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 1.12
+    },
+    {
+      "zone": "zone.19.33",
+      "x": 19,
+      "y": 33,
+      "heat": 37.0,
+      "bytes": 14861,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 1.12
+    },
+    {
+      "zone": "zone.22.33",
+      "x": 22,
+      "y": 33,
+      "heat": 37.0,
+      "bytes": 3991,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 2.06
+    },
+    {
+      "zone": "zone.22.32",
+      "x": 22,
+      "y": 32,
+      "heat": 37.0,
+      "bytes": 3239,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 2.06
+    },
+    {
+      "zone": "zone.18.35",
+      "x": 18,
+      "y": 35,
+      "heat": 36.0,
+      "bytes": 2604702,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 0.0
+    },
+    {
+      "zone": "zone.17.39",
+      "x": 17,
+      "y": 39,
+      "heat": 36.0,
+      "bytes": 704159,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 2.24
+    },
+    {
+      "zone": "zone.16.37",
+      "x": 16,
+      "y": 37,
+      "heat": 36.0,
+      "bytes": 582475,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 0.0
+    },
+    {
+      "zone": "zone.18.39",
+      "x": 18,
+      "y": 39,
+      "heat": 36.0,
+      "bytes": 431807,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 2.83
+    },
+    {
+      "zone": "zone.16.38",
+      "x": 16,
+      "y": 38,
+      "heat": 36.0,
+      "bytes": 48017,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 1.0
+    },
+    {
+      "zone": "zone.17.35",
+      "x": 17,
+      "y": 35,
+      "heat": 33.0,
+      "bytes": 6143,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 1.0
+    },
+    {
+      "zone": "zone.19.31",
+      "x": 19,
+      "y": 31,
+      "heat": 33.0,
+      "bytes": 5202,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Stack",
+      "town_dist": 1.0
+    },
+    {
+      "zone": "zone.10.41",
+      "x": 10,
+      "y": 41,
+      "heat": 31.0,
+      "bytes": 1897284,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 7.21
+    },
+    {
+      "zone": "zone.10.42",
+      "x": 10,
+      "y": 42,
+      "heat": 31.0,
+      "bytes": 746085,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 7.81
+    },
+    {
+      "zone": "zone.14.41",
+      "x": 14,
+      "y": 41,
+      "heat": 31.0,
+      "bytes": 463707,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 4.47
+    },
+    {
+      "zone": "zone.12.41",
+      "x": 12,
+      "y": 41,
+      "heat": 31.0,
+      "bytes": 229615,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 5.66
+    },
+    {
+      "zone": "zone.11.41",
+      "x": 11,
+      "y": 41,
+      "heat": 31.0,
+      "bytes": 218064,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 6.4
+    },
+    {
+      "zone": "zone.11.42",
+      "x": 11,
+      "y": 42,
+      "heat": 31.0,
+      "bytes": 116251,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 7.07
+    },
+    {
+      "zone": "zone.20.37",
+      "x": 20,
+      "y": 37,
+      "heat": 31.0,
+      "bytes": 9051,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 2.83
+    },
+    {
+      "zone": "zone.17.38",
+      "x": 17,
+      "y": 38,
+      "heat": 28.0,
+      "bytes": 7331,
+      "at_save_count": 2,
+      "at_saves": [
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Last Stand",
+      "town_dist": 1.41
+    },
+    {
+      "zone": "zone.21.19",
+      "x": 21,
+      "y": 19,
+      "heat": 26.0,
+      "bytes": 1486230,
+      "at_save_count": 0,
+      "at_saves": [],
+      "nearest_town": "World's End",
+      "town_dist": 5.0
+    },
+    {
+      "zone": "zone.22.19",
+      "x": 22,
+      "y": 19,
+      "heat": 26.0,
+      "bytes": 520034,
+      "at_save_count": 0,
+      "at_saves": [],
+      "nearest_town": "World's End",
+      "town_dist": 4.24
+    },
+    {
+      "zone": "zone.21.20",
+      "x": 21,
+      "y": 20,
+      "heat": 26.0,
+      "bytes": 504421,
+      "at_save_count": 0,
+      "at_saves": [],
+      "nearest_town": "World's End",
+      "town_dist": 4.47
+    },
+    {
+      "zone": "zone.22.20",
+      "x": 22,
+      "y": 20,
+      "heat": 26.0,
+      "bytes": 255085,
+      "at_save_count": 0,
+      "at_saves": [],
+      "nearest_town": "World's End",
+      "town_dist": 3.61
+    },
+    {
+      "zone": "zone.21.18",
+      "x": 21,
+      "y": 18,
+      "heat": 26.0,
+      "bytes": 114760,
+      "at_save_count": 0,
+      "at_saves": [],
+      "nearest_town": "World's End",
+      "town_dist": 5.66
+    },
+    {
+      "zone": "zone.20.19",
+      "x": 20,
+      "y": 19,
+      "heat": 26.0,
+      "bytes": 76580,
+      "at_save_count": 0,
+      "at_saves": [],
+      "nearest_town": "World's End",
+      "town_dist": 5.83
+    },
+    {
+      "zone": "zone.22.21",
+      "x": 22,
+      "y": 21,
+      "heat": 26.0,
+      "bytes": 10641,
+      "at_save_count": 0,
+      "at_saves": [],
+      "nearest_town": "World's End",
+      "town_dist": 3.16
+    },
+    {
+      "zone": "zone.21.42",
+      "x": 21,
+      "y": 42,
+      "heat": 24.0,
+      "bytes": 2400955,
+      "at_save_count": 2,
+      "at_saves": [
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Shark",
+      "town_dist": 2.24
+    },
+    {
+      "zone": "zone.19.44",
+      "x": 19,
+      "y": 44,
+      "heat": 24.0,
+      "bytes": 446599,
+      "at_save_count": 2,
+      "at_saves": [
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Shark",
+      "town_dist": 5.0
+    },
+    {
+      "zone": "zone.28.43",
+      "x": 28,
+      "y": 43,
+      "heat": 24.0,
+      "bytes": 427992,
+      "at_save_count": 2,
+      "at_saves": [
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Eyesocket",
+      "town_dist": 4.12
+    },
+    {
+      "zone": "zone.20.43",
+      "x": 20,
+      "y": 43,
+      "heat": 24.0,
+      "bytes": 339052,
+      "at_save_count": 2,
+      "at_saves": [
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Shark",
+      "town_dist": 3.61
+    },
+    {
+      "zone": "zone.23.18",
+      "x": 23,
+      "y": 18,
+      "heat": 24.0,
+      "bytes": 284612,
+      "at_save_count": 0,
+      "at_saves": [],
+      "nearest_town": "World's End",
+      "town_dist": 4.47
+    },
+    {
+      "zone": "zone.24.40",
+      "x": 24,
+      "y": 40,
+      "heat": 24.0,
+      "bytes": 274119,
+      "at_save_count": 2,
+      "at_saves": [
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Shark",
+      "town_dist": 2.0
+    },
+    {
+      "zone": "zone.19.41",
+      "x": 19,
+      "y": 41,
+      "heat": 24.0,
+      "bytes": 197041,
+      "at_save_count": 2,
+      "at_saves": [
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Shark",
+      "town_dist": 3.16
+    },
+    {
+      "zone": "zone.24.18",
+      "x": 24,
+      "y": 18,
+      "heat": 24.0,
+      "bytes": 168933,
+      "at_save_count": 0,
+      "at_saves": [],
+      "nearest_town": "World's End",
+      "town_dist": 4.12
+    }
+  ],
+  "town_heat": [
+    {
+      "town": "The Hub",
+      "heat": 266.0,
+      "zones": 8,
+      "core_zones": [
+        "zone.20.32",
+        "zone.21.31",
+        "zone.20.33",
+        "zone.21.32",
+        "zone.19.33"
+      ]
+    },
+    {
+      "town": "Squin",
+      "heat": 218.0,
+      "zones": 11,
+      "core_zones": [
+        "zone.18.35",
+        "zone.17.35",
+        "zone.18.36",
+        "zone.19.35",
+        "zone.20.35"
+      ]
+    },
+    {
+      "town": "World's End",
+      "heat": 204.0,
+      "zones": 10,
+      "core_zones": [
+        "zone.23.21",
+        "zone.23.22",
+        "zone.24.22",
+        "zone.26.24",
+        "zone.24.20"
+      ]
+    },
+    {
+      "town": "Last Stand",
+      "heat": 199.0,
+      "zones": 8,
+      "core_zones": [
+        "zone.17.39",
+        "zone.16.37",
+        "zone.16.38",
+        "zone.17.38",
+        "zone.16.39"
+      ]
+    },
+    {
+      "town": "Stoat",
+      "heat": 180.0,
+      "zones": 8,
+      "core_zones": [
+        "zone.26.33",
+        "zone.26.34",
+        "zone.25.34",
+        "zone.25.33",
+        "zone.25.32"
+      ]
+    },
+    {
+      "town": "Mongrel",
+      "heat": 178.0,
+      "zones": 9,
+      "core_zones": [
+        "zone.22.26",
+        "zone.21.25",
+        "zone.22.25",
+        "zone.20.25",
+        "zone.23.27"
+      ]
+    },
+    {
+      "town": "Flats Lagoon",
+      "heat": 152.0,
+      "zones": 8,
+      "core_zones": [
+        "zone.24.27",
+        "zone.25.27",
+        "zone.25.29",
+        "zone.24.28",
+        "zone.26.28"
+      ]
+    },
+    {
+      "town": "Black Desert City",
+      "heat": 134.0,
+      "zones": 7,
+      "core_zones": [
+        "zone.23.29",
+        "zone.24.31",
+        "zone.24.32",
+        "zone.23.32",
+        "zone.23.31"
+      ]
+    },
+    {
+      "town": "Shark",
+      "heat": 124.0,
+      "zones": 6,
+      "core_zones": [
+        "zone.21.42",
+        "zone.24.40",
+        "zone.22.42",
+        "zone.20.41",
+        "zone.22.40"
+      ]
+    },
+    {
+      "town": "Stack",
+      "heat": 86.0,
+      "zones": 4,
+      "core_zones": [
+        "zone.19.31",
+        "zone.20.29",
+        "zone.20.31",
+        "zone.18.31"
+      ]
+    },
+    {
+      "town": "Eyesocket",
+      "heat": 78.0,
+      "zones": 5,
+      "core_zones": [
+        "zone.31.41",
+        "zone.30.42",
+        "zone.31.40",
+        "zone.32.41",
+        "zone.32.40"
+      ]
+    },
+    {
+      "town": "Bad Teeth",
+      "heat": 71.0,
+      "zones": 4,
+      "core_zones": [
+        "zone.19.29",
+        "zone.19.28",
+        "zone.20.28",
+        "zone.17.31"
+      ]
+    },
+    {
+      "town": "Admag",
+      "heat": 46.0,
+      "zones": 5,
+      "core_zones": [
+        "zone.18.38",
+        "zone.16.36",
+        "zone.17.36",
+        "zone.17.37",
+        "zone.18.37"
+      ]
+    },
+    {
+      "town": "Heng",
+      "heat": 46.0,
+      "zones": 3,
+      "core_zones": [
+        "zone.30.33",
+        "zone.32.35",
+        "zone.32.34"
+      ]
+    },
+    {
+      "town": "Heft",
+      "heat": 34.0,
+      "zones": 2,
+      "core_zones": [
+        "zone.27.35",
+        "zone.28.36"
+      ]
+    }
+  ],
+  "orc_next": [
+    "zone.20.32",
+    "zone.21.31",
+    "zone.20.33",
+    "zone.21.32",
+    "zone.19.33",
+    "zone.20.34",
+    "zone.18.35",
+    "zone.17.35",
+    "zone.18.36",
+    "zone.7.50",
+    "zone.9.41",
+    "zone.10.41"
+  ],
+  "hub_focus": [
+    {
+      "zone": "zone.20.32",
+      "x": 20,
+      "y": 32,
+      "heat": 40.0,
+      "bytes": 631558,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 0.5
+    },
+    {
+      "zone": "zone.21.31",
+      "x": 21,
+      "y": 31,
+      "heat": 37.0,
+      "bytes": 269617,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 1.8
+    },
+    {
+      "zone": "zone.20.33",
+      "x": 20,
+      "y": 33,
+      "heat": 37.0,
+      "bytes": 189749,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 0.5
+    },
+    {
+      "zone": "zone.21.32",
+      "x": 21,
+      "y": 32,
+      "heat": 37.0,
+      "bytes": 17785,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 1.12
+    },
+    {
+      "zone": "zone.19.33",
+      "x": 19,
+      "y": 33,
+      "heat": 37.0,
+      "bytes": 14861,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "The Hub",
+      "town_dist": 1.12
+    },
+    {
+      "zone": "zone.20.34",
+      "x": 20,
+      "y": 34,
+      "heat": 4.0,
+      "bytes": 1447,
+      "at_save_count": 0,
+      "at_saves": [],
+      "nearest_town": "The Hub",
+      "town_dist": 1.5
+    }
+  ],
+  "squin_focus": [
+    {
+      "zone": "zone.18.35",
+      "x": 18,
+      "y": 35,
+      "heat": 36.0,
+      "bytes": 2604702,
+      "at_save_count": 4,
+      "at_saves": [
+        "gaia.root@reborn.kensh_oOo_i!",
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 0.0
+    },
+    {
+      "zone": "zone.17.35",
+      "x": 17,
+      "y": 35,
+      "heat": 33.0,
+      "bytes": 6143,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 1.0
+    },
+    {
+      "zone": "zone.18.36",
+      "x": 18,
+      "y": 36,
+      "heat": 19.0,
+      "bytes": 788,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 1.0
+    },
+    {
+      "zone": "zone.19.35",
+      "x": 19,
+      "y": 35,
+      "heat": 17.0,
+      "bytes": 6252,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 1.0
+    },
+    {
+      "zone": "zone.20.35",
+      "x": 20,
+      "y": 35,
+      "heat": 17.0,
+      "bytes": 4650,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 2.0
+    },
+    {
+      "zone": "zone.19.34",
+      "x": 19,
+      "y": 34,
+      "heat": 17.0,
+      "bytes": 3945,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 1.41
+    },
+    {
+      "zone": "zone.19.36",
+      "x": 19,
+      "y": 36,
+      "heat": 17.0,
+      "bytes": 3320,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 1.41
+    },
+    {
+      "zone": "zone.18.33",
+      "x": 18,
+      "y": 33,
+      "heat": 17.0,
+      "bytes": 1946,
+      "at_save_count": 3,
+      "at_saves": [
+        "staring@sky",
+        "zagan@return",
+        "zagan@water"
+      ],
+      "nearest_town": "Squin",
+      "town_dist": 2.0
+    }
+  ],
+  "town_heat_radius": 2.5,
+  "at_heavy_meshes": [
+    {
+      "zone": "zone.7.50",
+      "bytes": 3490943,
+      "heat": 17.0,
+      "town": "Last Stand"
+    },
+    {
+      "zone": "zone.9.41",
+      "bytes": 3035888,
+      "heat": 17.0,
+      "town": "Last Stand"
+    },
+    {
+      "zone": "zone.18.35",
+      "bytes": 2604702,
+      "heat": 36.0,
+      "town": "Squin"
+    },
+    {
+      "zone": "zone.10.41",
+      "bytes": 1897284,
+      "heat": 31.0,
+      "town": "Last Stand"
+    },
+    {
+      "zone": "zone.16.32",
+      "bytes": 1575352,
+      "heat": 17.0,
+      "town": "Squin"
+    },
+    {
+      "zone": "zone.16.33",
+      "bytes": 1326035,
+      "heat": 17.0,
+      "town": "Squin"
+    },
+    {
+      "zone": "zone.15.36",
+      "bytes": 1121381,
+      "heat": 17.0,
+      "town": "Last Stand"
+    },
+    {
+      "zone": "zone.10.42",
+      "bytes": 746085,
+      "heat": 31.0,
+      "town": "Last Stand"
+    },
+    {
+      "zone": "zone.17.39",
+      "bytes": 704159,
+      "heat": 36.0,
+      "town": "Last Stand"
+    },
+    {
+      "zone": "zone.7.51",
+      "bytes": 651966,
+      "heat": 17.0,
+      "town": "Last Stand"
+    }
+  ],
+  "bake_queue": {
+    "1_hub_hill": [
+      "zone.20.32",
+      "zone.21.31",
+      "zone.20.33",
+      "zone.21.32",
+      "zone.19.33",
+      "zone.20.34"
+    ],
+    "2_squin": [
+      "zone.18.35",
+      "zone.17.35",
+      "zone.18.36",
+      "zone.19.35"
+    ],
+    "3_at_heavy": [
+      "zone.7.50",
+      "zone.9.41",
+      "zone.18.35",
+      "zone.10.41",
+      "zone.16.32",
+      "zone.16.33"
+    ]
+  }
+}

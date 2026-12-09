@@ -1,0 +1,406 @@
+{
+  "updated": "2026-12-09T17:38:46.963291+00:00",
+  "source": "save_mine+live",
+  "zones": {
+    "zone.23.19": {
+      "heat": 44.0,
+      "bytes": 219685,
+      "town": "World's End"
+    },
+    "zone.20.32": {
+      "heat": 40.0,
+      "bytes": 631558,
+      "town": "The Hub"
+    },
+    "zone.26.33": {
+      "heat": 40.0,
+      "bytes": 191517,
+      "town": "Stoat"
+    },
+    "zone.26.34": {
+      "heat": 40.0,
+      "bytes": 27259,
+      "town": "Stoat"
+    },
+    "zone.21.31": {
+      "heat": 37.0,
+      "bytes": 269617,
+      "town": "The Hub"
+    },
+    "zone.20.33": {
+      "heat": 37.0,
+      "bytes": 189749,
+      "town": "The Hub"
+    },
+    "zone.21.32": {
+      "heat": 37.0,
+      "bytes": 17785,
+      "town": "The Hub"
+    },
+    "zone.19.33": {
+      "heat": 37.0,
+      "bytes": 14861,
+      "town": "The Hub"
+    },
+    "zone.22.33": {
+      "heat": 37.0,
+      "bytes": 3991,
+      "town": "The Hub"
+    },
+    "zone.22.32": {
+      "heat": 37.0,
+      "bytes": 3239,
+      "town": "The Hub"
+    },
+    "zone.18.35": {
+      "heat": 36.0,
+      "bytes": 2604702,
+      "town": "Squin"
+    },
+    "zone.17.39": {
+      "heat": 36.0,
+      "bytes": 704159,
+      "town": "Last Stand"
+    },
+    "zone.16.37": {
+      "heat": 36.0,
+      "bytes": 582475,
+      "town": "Last Stand"
+    },
+    "zone.18.39": {
+      "heat": 36.0,
+      "bytes": 431807,
+      "town": "Last Stand"
+    },
+    "zone.16.38": {
+      "heat": 36.0,
+      "bytes": 48017,
+      "town": "Last Stand"
+    },
+    "zone.17.35": {
+      "heat": 33.0,
+      "bytes": 6143,
+      "town": "Squin"
+    },
+    "zone.19.31": {
+      "heat": 33.0,
+      "bytes": 5202,
+      "town": "Stack"
+    },
+    "zone.10.41": {
+      "heat": 31.0,
+      "bytes": 1897284,
+      "town": "Last Stand"
+    },
+    "zone.10.42": {
+      "heat": 31.0,
+      "bytes": 746085,
+      "town": "Last Stand"
+    },
+    "zone.14.41": {
+      "heat": 31.0,
+      "bytes": 463707,
+      "town": "Last Stand"
+    },
+    "zone.12.41": {
+      "heat": 31.0,
+      "bytes": 229615,
+      "town": "Last Stand"
+    },
+    "zone.11.41": {
+      "heat": 31.0,
+      "bytes": 218064,
+      "town": "Last Stand"
+    },
+    "zone.11.42": {
+      "heat": 31.0,
+      "bytes": 116251,
+      "town": "Last Stand"
+    },
+    "zone.20.37": {
+      "heat": 31.0,
+      "bytes": 9051,
+      "town": "Squin"
+    },
+    "zone.17.38": {
+      "heat": 28.0,
+      "bytes": 7331,
+      "town": "Last Stand"
+    },
+    "zone.21.19": {
+      "heat": 26.0,
+      "bytes": 1486230,
+      "town": "World's End"
+    },
+    "zone.22.19": {
+      "heat": 26.0,
+      "bytes": 520034,
+      "town": "World's End"
+    },
+    "zone.21.20": {
+      "heat": 26.0,
+      "bytes": 504421,
+      "town": "World's End"
+    },
+    "zone.22.20": {
+      "heat": 26.0,
+      "bytes": 255085,
+      "town": "World's End"
+    },
+    "zone.21.18": {
+      "heat": 26.0,
+      "bytes": 114760,
+      "town": "World's End"
+    },
+    "zone.20.19": {
+      "heat": 26.0,
+      "bytes": 76580,
+      "town": "World's End"
+    },
+    "zone.22.21": {
+      "heat": 26.0,
+      "bytes": 10641,
+      "town": "World's End"
+    },
+    "zone.21.42": {
+      "heat": 24.0,
+      "bytes": 2400955,
+      "town": "Shark"
+    },
+    "zone.19.44": {
+      "heat": 24.0,
+      "bytes": 446599,
+      "town": "Shark"
+    },
+    "zone.28.43": {
+      "heat": 24.0,
+      "bytes": 427992,
+      "town": "Eyesocket"
+    },
+    "zone.20.43": {
+      "heat": 24.0,
+      "bytes": 339052,
+      "town": "Shark"
+    },
+    "zone.23.18": {
+      "heat": 24.0,
+      "bytes": 284612,
+      "town": "World's End"
+    },
+    "zone.24.40": {
+      "heat": 24.0,
+      "bytes": 274119,
+      "town": "Shark"
+    },
+    "zone.19.41": {
+      "heat": 24.0,
+      "bytes": 197041,
+      "town": "Shark"
+    },
+    "zone.24.18": {
+      "heat": 24.0,
+      "bytes": 168933,
+      "town": "World's End"
+    },
+    "zone.11.38": {
+      "heat": 24.0,
+      "bytes": 142591,
+      "town": "Last Stand"
+    },
+    "zone.28.41": {
+      "heat": 24.0,
+      "bytes": 28381,
+      "town": "Eyesocket"
+    },
+    "zone.22.42": {
+      "heat": 24.0,
+      "bytes": 14144,
+      "town": "Shark"
+    },
+    "zone.24.43": {
+      "heat": 24.0,
+      "bytes": 11340,
+      "town": "Shark"
+    },
+    "zone.21.43": {
+      "heat": 24.0,
+      "bytes": 6536,
+      "town": "Shark"
+    },
+    "zone.25.19": {
+      "heat": 24.0,
+      "bytes": 6495,
+      "town": "World's End"
+    },
+    "zone.20.41": {
+      "heat": 24.0,
+      "bytes": 4951,
+      "town": "Shark"
+    },
+    "zone.31.41": {
+      "heat": 24.0,
+      "bytes": 4428,
+      "town": "Eyesocket"
+    },
+    "zone.27.40": {
+      "heat": 24.0,
+      "bytes": 2960,
+      "town": "Spring"
+    },
+    "zone.18.38": {
+      "heat": 24.0,
+      "bytes": 2166,
+      "town": "Admag"
+    },
+    "zone.27.43": {
+      "heat": 24.0,
+      "bytes": 1185,
+      "town": "Eyesocket"
+    },
+    "zone.23.21": {
+      "heat": 24.0,
+      "bytes": 1149,
+      "town": "World's End"
+    },
+    "zone.30.42": {
+      "heat": 24.0,
+      "bytes": 1093,
+      "town": "Eyesocket"
+    },
+    "zone.16.40": {
+      "heat": 22.0,
+      "bytes": 643023,
+      "town": "Last Stand"
+    },
+    "zone.19.45": {
+      "heat": 22.0,
+      "bytes": 206304,
+      "town": "Shark"
+    },
+    "zone.18.45": {
+      "heat": 22.0,
+      "bytes": 2576,
+      "town": "Shark"
+    },
+    "zone.23.22": {
+      "heat": 20.0,
+      "bytes": 2485541,
+      "town": "World's End"
+    },
+    "zone.24.27": {
+      "heat": 20.0,
+      "bytes": 2000607,
+      "town": "Flats Lagoon"
+    },
+    "zone.24.22": {
+      "heat": 20.0,
+      "bytes": 1709898,
+      "town": "World's End"
+    },
+    "zone.25.34": {
+      "heat": 20.0,
+      "bytes": 626931,
+      "town": "Stoat"
+    },
+    "zone.19.40": {
+      "heat": 20.0,
+      "bytes": 520629,
+      "town": "Shark"
+    },
+    "zone.26.24": {
+      "heat": 20.0,
+      "bytes": 400319,
+      "town": "World's End"
+    },
+    "zone.23.29": {
+      "heat": 20.0,
+      "bytes": 379309,
+      "town": "Black Desert City"
+    },
+    "zone.22.26": {
+      "heat": 20.0,
+      "bytes": 241475,
+      "town": "Mongrel"
+    },
+    "zone.24.25": {
+      "heat": 20.0,
+      "bytes": 238477,
+      "town": "World's End"
+    },
+    "zone.21.25": {
+      "heat": 20.0,
+      "bytes": 172867,
+      "town": "Mongrel"
+    },
+    "zone.24.31": {
+      "heat": 20.0,
+      "bytes": 105577,
+      "town": "Black Desert City"
+    },
+    "zone.18.40": {
+      "heat": 20.0,
+      "bytes": 52541,
+      "town": "Last Stand"
+    },
+    "zone.23.33": {
+      "heat": 20.0,
+      "bytes": 36255,
+      "town": "Black Desert City"
+    },
+    "zone.25.27": {
+      "heat": 20.0,
+      "bytes": 15139,
+      "town": "Flats Lagoon"
+    },
+    "zone.24.32": {
+      "heat": 20.0,
+      "bytes": 8611,
+      "town": "Black Desert City"
+    },
+    "zone.22.25": {
+      "heat": 20.0,
+      "bytes": 7980,
+      "town": "Mongrel"
+    },
+    "zone.25.33": {
+      "heat": 20.0,
+      "bytes": 7848,
+      "town": "Stoat"
+    },
+    "zone.20.25": {
+      "heat": 20.0,
+      "bytes": 6455,
+      "town": "Mongrel"
+    },
+    "zone.23.32": {
+      "heat": 20.0,
+      "bytes": 5945,
+      "town": "Black Desert City"
+    },
+    "zone.24.20": {
+      "heat": 20.0,
+      "bytes": 5476,
+      "town": "World's End"
+    },
+    "zone.23.27": {
+      "heat": 20.0,
+      "bytes": 5434,
+      "town": "Mongrel"
+    },
+    "zone.25.26": {
+      "heat": 20.0,
+      "bytes": 3889,
+      "town": "Mourn"
+    },
+    "zone.23.23": {
+      "heat": 20.0,
+      "bytes": 3734,
+      "town": "World's End"
+    },
+    "zone.22.27": {
+      "heat": 20.0,
+      "bytes": 3677,
+      "town": "Mongrel"
+    }
+  }
+}

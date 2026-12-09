@@ -1,0 +1,48 @@
+{
+  "next_id": 8,
+  "buffers": {
+    "1": {
+      "kind": "Vertex",
+      "bytes": 4744800,
+      "label": "hub-sky/baked-vb"
+    },
+    "3": {
+      "kind": "Uniform",
+      "bytes": 3072,
+      "label": "hub-sky/per-draw-ubo"
+    },
+    "2": {
+      "kind": "Index",
+      "bytes": 315456,
+      "label": "hub-sky/baked-ib"
+    }
+  },
+  "textures": {
+    "4": {
+      "width": 1280,
+      "height": 720,
+      "format": "rgba8unorm-srgb",
+      "label": "hub-sky/color-target"
+    },
+    "5": {
+      "width": 1280,
+      "height": 720,
+      "format": "depth32float",
+      "label": "hub-sky/depth-target"
+    }
+  },
+  "programs": {
+    "6": {
+      "stage": "vs",
+      "entry": "vs_main",
+      "label": "hub-sky/mesh-vs"
+    },
+    "7": {
+      "stage": "fs",
+      "entry": "fs_main",
+      "label": "hub-sky/mesh-fs"
+    }
+  },
+  "backend": "wgpu-bound-hub-hill-sky",
+  "law": "handles sized from real Hub bake · still desk ORC, not Kenshi cutover"
+}

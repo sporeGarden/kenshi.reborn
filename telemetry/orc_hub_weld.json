@@ -1,0 +1,93 @@
+{
+  "bit": "5a",
+  "draws": [
+    {
+      "inds": 10590,
+      "mesh": "Stem_Hub",
+      "mesh_id": 0,
+      "verts": 10590
+    },
+    {
+      "inds": 16044,
+      "mesh": "PlankrouteHUB",
+      "mesh_id": 1,
+      "verts": 16044
+    },
+    {
+      "inds": 5898,
+      "mesh": "Camp_tent2",
+      "mesh_id": 2,
+      "verts": 5898
+    },
+    {
+      "inds": 2250,
+      "mesh": "Cliffnail_03",
+      "mesh_id": 3,
+      "verts": 2250
+    },
+    {
+      "inds": 11352,
+      "mesh": "bull",
+      "mesh_id": 4,
+      "verts": 22704
+    }
+  ],
+  "law": "desk weld only — Kenshi D3D11 still plays",
+  "loaded": [
+    {
+      "inds": 10590,
+      "mesh_id": 0,
+      "name": "Stem_Hub",
+      "node": 1,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\newland\\Assets\\Things\\Stem_Hub.mesh",
+      "verts": 10590
+    },
+    {
+      "inds": 16044,
+      "mesh_id": 1,
+      "name": "PlankrouteHUB",
+      "node": 2,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\newland\\Assets\\Things\\PlankrouteHUB.mesh",
+      "verts": 16044
+    },
+    {
+      "inds": 5898,
+      "mesh_id": 2,
+      "name": "Camp_tent2",
+      "node": 3,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\buildings\\furniture\\new_furniture01\\Camp_tent2.mesh",
+      "verts": 5898
+    },
+    {
+      "inds": 2250,
+      "mesh_id": 3,
+      "name": "Cliffnail_03",
+      "node": 4,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\newland\\Assets\\Rocks\\Cliffnail_03.mesh",
+      "verts": 2250
+    },
+    {
+      "inds": 11352,
+      "mesh_id": 4,
+      "name": "bull",
+      "node": 5,
+      "path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\meshes\\bull.mesh",
+      "verts": 22704
+    }
+  ],
+  "locale": "hub-hill-sky",
+  "missing": [],
+  "moment": "hill near The Hub · staring at stars · from staring@sky",
+  "next": "Phase 5 encode these draws on ORC swapchain once window seat proves HWND",
+  "stats": {
+    "draws": 5,
+    "inds": 46134,
+    "meshes": 5,
+    "nodes": 6,
+    "verts": 57486
+  },
+  "town": "The Hub",
+  "version": "0.9.7",
+  "zx": 20,
+  "zy": 32
+}

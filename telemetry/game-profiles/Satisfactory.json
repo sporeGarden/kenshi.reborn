@@ -1,0 +1,37 @@
+{
+  "title": "Satisfactory",
+  "samples": 320,
+  "doctrine": "shadow_invert",
+  "thermal": {
+    "avg_c": 61.94,
+    "peak_c": 68.0,
+    "min_c": 32.0
+  },
+  "power": {
+    "avg_w": 272.41,
+    "peak_w": 380.8,
+    "min_w": 39.0
+  },
+  "gpu": {
+    "avg_util_pct": 88.96,
+    "peak_util_pct": 98.0,
+    "avg_clock_mhz": 2319.13
+  },
+  "fan": {
+    "avg_pct": 54.4,
+    "peak_pct": 66.0
+  },
+  "efficiency": {
+    "avg_qpw": 0.33,
+    "note": "qpw = quality-per-watt proxy from envelope"
+  },
+  "mode_hist": {
+    "idle": 0,
+    "cruise": 19,
+    "sustain": 290,
+    "burst": 0,
+    "other": 11
+  },
+  "updated": "2026-12-09T21:12:40.797669+00:00",
+  "source": "ProgramData/Gaia/gpu-game-profile.jsonl"
+}

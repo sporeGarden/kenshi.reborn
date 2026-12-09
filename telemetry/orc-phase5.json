@@ -1,0 +1,115 @@
+{
+  "encode": {
+    "backend": "Vulkan",
+    "draws": 3,
+    "encode_frames": 8,
+    "encode_ms": 380.0086,
+    "error": null,
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "height": 720,
+    "indices": 19989,
+    "normal_draws": 2,
+    "ok": true,
+    "textured_draws": 2,
+    "verts": 39975,
+    "width": 1280
+  },
+  "law": "VES_TANGENT when present else Lengyel generate; mesh TBN × normal map",
+  "materials": [
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "StaticObject",
+      "mesh_name": "bull",
+      "normal_height": 1024,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\textures\\bull_normal.dds",
+      "normal_width": 1024,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\textures\\bull_diffuse.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 1024,
+      "loaded": true,
+      "material_name": "StaticObject",
+      "mesh_name": "goat",
+      "normal_height": 512,
+      "normal_loaded": true,
+      "normal_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\textures\\goat_normal_HI.dds",
+      "normal_width": 512,
+      "source": "mesh-stem→texture",
+      "texture_kind": "dds",
+      "texture_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\textures\\goat_diffuse_HI.dds",
+      "width": 1024
+    },
+    {
+      "ambient": [
+        0.3499999940395355,
+        0.30000001192092896,
+        0.25,
+        1.0
+      ],
+      "diffuse": [
+        0.6499999761581421,
+        0.550000011920929,
+        0.4000000059604645,
+        1.0
+      ],
+      "height": 0,
+      "loaded": false,
+      "material_name": "procedural",
+      "mesh_name": "marker",
+      "normal_height": 0,
+      "normal_loaded": false,
+      "normal_path": null,
+      "normal_width": 0,
+      "source": "heuristic",
+      "texture_kind": "none",
+      "texture_path": null,
+      "width": 0
+    }
+  ],
+  "mesh_path": "M:\\SteamLibrary\\steamapps\\common\\Kenshi\\data\\animal\\meshes\\bull.mesh",
+  "name": "orc-mesh-tangents-tbn",
+  "phase": 5,
+  "tangent_sources": [
+    {
+      "mesh": "bull",
+      "tangents": "generated"
+    },
+    {
+      "mesh": "goat",
+      "tangents": "generated"
+    },
+    {
+      "mesh": "marker",
+      "tangents": "mesh"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "backend": "Vulkan",
+  "bit": "3b",
+  "bridge_window_hint": null,
+  "display_handle": "Windows(WindowsDisplayHandle)",
+  "env_ORC_HWND": null,
+  "format": "Bgra8UnormSrgb",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "height": 540,
+  "law": "prove surface+present; swap stand-in for Kenshi HWND when ORC_WINDOW live",
+  "mode": "desk-stand-in",
+  "ms": 619.3621,
+  "next": "create_surface from real Kenshi HWND via bridge orc_adopted_window",
+  "ok": true,
+  "priority_locale": "hub-hill-sky",
+  "seat": "hwnd-wgpu",
+  "width": 960,
+  "window_handle": "Win32(Win32WindowHandle { hwnd: 1968062, hinstance: Some(140702048190464) })"
+}
